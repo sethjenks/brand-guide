@@ -36,45 +36,46 @@ export function AudienceSection({
       intro={intro || undefined}
       status={status}
       className="audience-section"
-    >
-      {groups.length > 0 ? (
-        <VStack gap={8} role="list" aria-label="Audience groups">
-          {groups.map((group) => {
-            const key = group.segments.join(" · ") || group.wants;
-            return (
-              <Grid
-                key={key}
-                columns={3}
-                gap={6}
-                columnGap={8}
-                align="start"
-                className="audience-row"
-                role="listitem"
-              >
-                <LabeledField label="Group">
-                  <VStack gap={1}>
-                    {group.segments.map((segment) => (
-                      <Text key={segment} color="primary" display="block">
-                        {segment}
-                      </Text>
-                    ))}
-                  </VStack>
-                </LabeledField>
-                <LabeledField label="Wants">
-                  <Text color="primary" display="block" className="measure">
-                    {group.wants}
-                  </Text>
-                </LabeledField>
-                <LabeledField label="Needs">
-                  <Text color="primary" display="block" className="measure">
-                    {group.needs}
-                  </Text>
-                </LabeledField>
-              </Grid>
-            );
-          })}
-        </VStack>
-      ) : null}
-    </ClotheslineLeaf>
+      headerContent={
+        groups.length > 0 ? (
+          <VStack gap={8} role="list" aria-label="Audience groups">
+            {groups.map((group) => {
+              const key = group.segments.join(" · ") || group.wants;
+              return (
+                <Grid
+                  key={key}
+                  columns={{ minWidth: 180, max: 3, repeat: "fit" }}
+                  gap={6}
+                  columnGap={8}
+                  align="start"
+                  className="audience-row"
+                  role="listitem"
+                >
+                  <LabeledField label="Group">
+                    <VStack gap={1}>
+                      {group.segments.map((segment) => (
+                        <Text key={segment} color="primary" display="block">
+                          {segment}
+                        </Text>
+                      ))}
+                    </VStack>
+                  </LabeledField>
+                  <LabeledField label="Wants">
+                    <Text color="primary" display="block" className="measure">
+                      {group.wants}
+                    </Text>
+                  </LabeledField>
+                  <LabeledField label="Needs">
+                    <Text color="primary" display="block" className="measure">
+                      {group.needs}
+                    </Text>
+                  </LabeledField>
+                </Grid>
+              );
+            })}
+          </VStack>
+        ) : undefined
+      }
+    />
   );
 }

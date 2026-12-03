@@ -29,13 +29,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 2.5rem;
-  height: 2.5rem;
+  min-width: var(--space-5);
+  height: var(--space-5);
   padding-inline: var(--spacing-2, 0.5rem);
   background: var(--color-text-primary);
   color: var(--color-background-surface);
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   letter-spacing: -0.02em;
 }
 
@@ -76,7 +76,7 @@
 
 .motion-toggle-track {
   width: 2.75rem;
-  height: 1.5rem;
+  height: var(--space-4);
   border: 1px solid var(--color-border);
   background: var(--color-background-card);
 }
@@ -86,8 +86,8 @@
 }
 
 .motion-toggle-knob {
-  width: 1rem;
-  height: 1rem;
+  width: var(--space-3);
+  height: var(--space-3);
   margin: 0.2rem;
   background: var(--color-text-primary);
 }

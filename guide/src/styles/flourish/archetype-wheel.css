@@ -83,7 +83,7 @@
 
 .archetype-wheel .aw-text-driver {
   font-size: 7px;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   letter-spacing: 0.08em;
 }
 

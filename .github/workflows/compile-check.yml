@@ -20,6 +20,8 @@ jobs:
           cache-dependency-path: guide/package-lock.json
       - run: npm ci
       - run: npm run compile:check
+      - run: npm run lint
+      - run: npm test
 
   smoke:
     needs: check

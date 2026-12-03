@@ -86,7 +86,9 @@ a:hover {
 }
 
 section[id] {
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: calc(
+    var(--spacing-12, 3rem) + var(--spacing-4, 1rem)
+  );
 }
 
 .setup-sources {
@@ -125,7 +127,7 @@ section[id] {
 
 .agent-source-actions > a {
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .setup-source-title-link {
@@ -157,7 +159,7 @@ section[id] {
   align-items: center;
   gap: 0.35em;
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: 1.2;
   padding: 0.15em 0.45em;
   border-radius: var(--radius-element);
@@ -271,7 +273,7 @@ section[id] {
 
 .nav-status-count {
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-secondary);
   line-height: 1;
 }
@@ -344,7 +346,7 @@ section[id] {
 .empty-media {
   width: 100%;
   height: 100%;
-  min-height: 4rem;
+  min-height: var(--space-6);
   box-sizing: border-box;
   padding: var(--space-4);
   border: 1px dashed var(--color-border);
@@ -386,8 +388,8 @@ section[id] {
 }
 
 .logo-clearspace-x {
-  font-size: clamp(1.5rem, 4vw, 2.5rem);
-  font-weight: 600;
+  font-size: clamp(1.5rem, 4vw, var(--font-size-4xl));
+  font-weight: var(--font-weight-semibold);
   line-height: 1;
   opacity: 0.55;
 }
@@ -560,7 +562,7 @@ section[id] {
 .astryx-heading.clothesline-title,
 .astryx-text.clothesline-title {
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   letter-spacing: 0.01em;
   line-height: 1.35;
 }
@@ -575,7 +577,11 @@ section[id] {
 
 .clothesline-grid-item-title,
 .astryx-heading.clothesline-grid-item-title {
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: clamp(
+    var(--font-size-2xl),
+    3vw,
+    var(--font-size-4xl)
+  );
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1.1;
@@ -648,7 +654,7 @@ section[id] {
 /* SideNav chapter accordion parents (STRATEGY, LANGUAGE, …) */
 .astryx-side-nav :has(> button[aria-expanded]) > a.astryx-side-nav-item {
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   letter-spacing: 0.12em;
 }
 
@@ -740,7 +746,7 @@ section[id] {
 
 .ap-field-label {
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   letter-spacing: 0.01em;
   text-transform: none;
 }
@@ -748,7 +754,7 @@ section[id] {
 .ap-field-list {
   list-style: none;
   display: grid;
-  gap: 0.25rem;
+  gap: var(--space-1);
   margin: 0;
   padding: 0;
   font-size: var(--font-size-base);
@@ -758,7 +764,7 @@ section[id] {
 
 .ap-field-list li.is-highlighted {
   color: var(--color-text-primary);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .ap-motivations {
@@ -887,7 +893,7 @@ section[id] {
 .color-contrast-split {
   width: 42%;
   height: 28%;
-  min-height: 2.5rem;
+  min-height: var(--space-5);
   overflow: hidden;
 }
 
@@ -1018,7 +1024,7 @@ section[id] {
 .expression-sample {
   margin-top: auto;
   padding-top: var(--space-4);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   letter-spacing: -0.02em;
 }
 

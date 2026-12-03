@@ -53,7 +53,7 @@ export function ColorContrastGrid({
 
   return (
     <Grid
-      columns={columns}
+      columns={{ minWidth: 200, max: columns, repeat: "fit" }}
       gap={gap}
       width="100%"
       aria-label={ariaLabel}

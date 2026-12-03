@@ -2,7 +2,6 @@
 
 import { Grid } from "@astryxdesign/core/Grid";
 import { HStack } from "@astryxdesign/core/HStack";
-import { Text } from "@astryxdesign/core/Text";
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import {
@@ -145,7 +144,7 @@ export function AnimationArchetypesSection({
     >
       {items.length > 0 ? (
         <Grid
-          columns={2}
+          columns={{ minWidth: 240, max: 2, repeat: "fit" }}
           gap={8}
           columnGap={8}
           align="start"

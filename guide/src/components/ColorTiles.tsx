@@ -6,7 +6,9 @@ import { Grid } from "@astryxdesign/core/Grid";
 import { MediaTheme } from "@astryxdesign/core/theme";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
+import { useMediaQuery } from "@astryxdesign/core/hooks";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { GUIDE_NARROW_QUERY } from "@/lib/guide-narrow";
 
 export type ColorTileItem = {
   id: string;
@@ -142,6 +144,7 @@ export function ColorTiles({
   "aria-label": ariaLabel = "Color tiles",
   className,
 }: ColorTilesProps) {
+  const isNarrow = useMediaQuery(GUIDE_NARROW_QUERY);
   if (colors.length === 0) return null;
 
   const isSingle = colors.length === 1;
@@ -149,13 +152,17 @@ export function ColorTiles({
 
   return (
     <Grid
-      columns={columnCount}
+      columns={
+        isSingle && !isNarrow
+          ? 3
+          : { minWidth: 140, max: columnCount, repeat: "fit" }
+      }
       gap={gap}
       width="100%"
       aria-label={ariaLabel}
       className={[
         "color-tiles",
-        isSingle ? "color-tiles-single" : null,
+        isSingle && !isNarrow ? "color-tiles-single" : null,
         className,
       ]
         .filter(Boolean)

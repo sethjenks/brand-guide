@@ -1,7 +1,7 @@
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import { ClotheslineLeaf } from "@/components/ClotheslineLeaf";
-import { ClotheslineRow } from "@/components/ClotheslineRow";
+import { LabeledField } from "@/components/LabeledField";
 import type { SectionStatus } from "@/lib/section-status-ui";
 
 type StoryLength = {
@@ -19,7 +19,8 @@ type StorySectionProps = {
 };
 
 /**
- * Language → Story leaf: clothesline intro + Long / Medium / Short clothesline rows.
+ * Language → Story leaf: clothesline intro + Long / Medium / Short in the
+ * content column.
  */
 export function StorySection({
   id = "language-story",
@@ -44,38 +45,31 @@ export function StorySection({
       intro={intro || undefined}
       status={status}
       className="audience-section story-section"
-    >
-      {lengths.length > 0 ? (
-        <VStack gap={8} role="list" aria-label="Story lengths">
-          {lengths.map((row) => (
-            <ClotheslineRow
-              key={row.label}
-              className="story-row"
-              role="listitem"
-              label={
-                <Text
-                  type="label"
-                  weight="semibold"
-                  color="primary"
-                  display="block"
-                  className="clothesline-title"
-                >
-                  {row.label}
-                </Text>
-              }
-            >
-              <Text
-                color="primary"
-                as="p"
-                display="block"
-                className="measure story-body"
+      headerContent={
+        lengths.length > 0 ? (
+          <VStack gap={8} role="list" aria-label="Story lengths">
+            {lengths.map((row) => (
+              <VStack
+                key={row.label}
+                gap={0}
+                className="story-row"
+                role="listitem"
               >
-                {row.body}
-              </Text>
-            </ClotheslineRow>
-          ))}
-        </VStack>
-      ) : null}
-    </ClotheslineLeaf>
+                <LabeledField label={row.label} labelType="label" gap={3}>
+                  <Text
+                    color="primary"
+                    as="p"
+                    display="block"
+                    className="measure story-body"
+                  >
+                    {row.body}
+                  </Text>
+                </LabeledField>
+              </VStack>
+            ))}
+          </VStack>
+        ) : undefined
+      }
+    />
   );
 }

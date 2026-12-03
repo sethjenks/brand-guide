@@ -18,6 +18,9 @@
     "build": "next build --turbopack",
     "start": "next start",
     "smoke": "npm run build && node ../scripts/smoke-guide.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify": "npm run compile:check && npm run lint && npm test",
     "lint": "eslint"
   },
   "dependencies": {
@@ -39,6 +42,8 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.5.21",
-    "typescript": "^5"
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "typescript": "^5",
+    "vitest": "^4.1.11"
   }
 }

@@ -3,6 +3,7 @@
 import { VStack } from "@astryxdesign/core/VStack";
 import { useMediaQuery } from "@astryxdesign/core/hooks";
 import type { CSSProperties, ReactNode } from "react";
+import { GUIDE_NARROW_QUERY } from "@/lib/guide-narrow";
 
 type GuideColumnProps = {
   children: ReactNode;
@@ -19,7 +20,7 @@ export function GuideColumn({
   "data-setup": dataSetup,
 }: GuideColumnProps) {
   const isTablet = useMediaQuery("(max-width: 1024px)");
-  const isMobile = useMediaQuery("(max-width: 720px)");
+  const isMobile = useMediaQuery(GUIDE_NARROW_QUERY);
 
   const padInline = isMobile ? "var(--space-4)" : "var(--space-6)";
   const padBlock =
@@ -31,7 +32,6 @@ export function GuideColumn({
 
   const style: CSSProperties = {
     position: "relative",
-    zIndex: 1,
     boxSizing: "border-box",
     // Chapter-header full-bleed reads this inherited custom property.
     ["--guide-pad-inline" as string]: padInline,

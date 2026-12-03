@@ -14,7 +14,7 @@
   min-width: 0;
 }
 
-@media (min-width: 720px) {
+@media (min-width: 769px) {
   .voice-spectrum-row {
     grid-template-columns: 7.5rem minmax(0, 1fr);
     gap: var(--space-3);
@@ -76,7 +76,7 @@
 
 .voice-spectrum-svg .vs-label.is-active {
   fill: var(--color-text-primary);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .voice-spectrum-notes {

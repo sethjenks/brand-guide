@@ -5,7 +5,7 @@
 }
 
 .logo-collage-cell-wordmark {
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-size: clamp(var(--font-size-2xl), 4vw, 2.75rem);
 }
 
 .logo-collage-cell-framed {
@@ -17,6 +17,6 @@
 }
 
 .logo-collage-cell-mark {
-  font-size: clamp(2rem, 5vw, 3rem);
+  font-size: clamp(2rem, 5vw, var(--font-size-5xl));
   aspect-ratio: 1;
 }

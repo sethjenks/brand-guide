@@ -22,7 +22,7 @@ type ImageGridGap = 0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10;
 
 type ImageGridProps = {
   items: readonly ImageGridItem[];
-  /** Fixed column count; defaults to 2. */
+  /** Maximum responsive column count; defaults to 2. */
   columns?: number;
   /** Gap between cells; defaults to 3. */
   gap?: ImageGridGap;
@@ -51,7 +51,7 @@ export function ImageGrid({
 
   return (
     <Grid
-      columns={columns}
+      columns={{ minWidth: 160, max: columns, repeat: "fit" }}
       gap={gap}
       width="100%"
       aria-label={ariaLabel}

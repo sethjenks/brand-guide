@@ -1,0 +1,30 @@
+{
+  "projectPath": "/Users/sethjenks/dev/brand-guide/guide",
+  "outputPath": "../audit/accurate",
+  "includePatterns": [
+    "**/*.{js,jsx,ts,tsx,css,scss,json,md}"
+  ],
+  "excludePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/.next/**"
+  ],
+  "modules": {
+    "components": true,
+    "tokens": true,
+    "documentation": true,
+    "tooling": true,
+    "performance": true,
+    "accessibility": true,
+    "aiReadiness": true
+  },
+  "ai": {
+    "enabled": false
+  },
+  "dashboard": {
+    "enabled": false,
+    "port": 4322,
+    "autoOpen": false
+  }
+}

@@ -26,7 +26,7 @@ export function DoDontColumns({
 
   return (
     <Grid
-      columns={2}
+      columns={{ minWidth: 240, max: 2, repeat: "fit" }}
       gap={gap}
       columnGap={columnGap}
       align="start"

@@ -7,9 +7,10 @@
   line-height: 0.9;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 768px) {
   .hero-name-setup {
     max-width: 100%;
+    line-height: 0.95;
   }
 }
 
@@ -22,7 +23,7 @@
 
 .hero-name {
   font-size: var(--font-size-display);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   letter-spacing: -0.05em;
   line-height: 0.98;
   max-width: 10ch;
@@ -31,7 +32,7 @@
 
 .hero-tagline {
   font-size: clamp(1.2rem, 2.5vw, 1.65rem);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   letter-spacing: -0.025em;
   max-width: 18ch;
   margin-bottom: var(--space-3);

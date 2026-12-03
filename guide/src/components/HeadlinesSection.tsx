@@ -11,7 +11,8 @@ type HeadlinesSectionProps = {
 };
 
 /**
- * Language → Headlines leaf: clothesline intro + full-width display headline stack.
+ * Language → Headlines leaf: clothesline intro + display headline stack
+ * in the content column (same 1+2 as Statement / CTA).
  */
 export function HeadlinesSection({
   id = "language-headlines",
@@ -28,25 +29,26 @@ export function HeadlinesSection({
       intro={intro || undefined}
       status={status}
       className="statement-section headlines-section"
-    >
-      {items.length > 0 ? (
-        <VStack gap={8} role="list" aria-label="Headlines">
-          {items.map((headline, index) => (
-            <Text
-              key={`${id}-headline-${index}`}
-              type="display-2"
-              weight="bold"
-              color="primary"
-              as="p"
-              display="block"
-              className="headline-line"
-              role="listitem"
-            >
-              {headline}
-            </Text>
-          ))}
-        </VStack>
-      ) : null}
-    </ClotheslineLeaf>
+      headerContent={
+        items.length > 0 ? (
+          <VStack gap={8} role="list" aria-label="Headlines">
+            {items.map((headline, index) => (
+              <Text
+                key={`${id}-headline-${index}`}
+                type="display-2"
+                weight="bold"
+                color="primary"
+                as="p"
+                display="block"
+                className="headline-line"
+                role="listitem"
+              >
+                {headline}
+              </Text>
+            ))}
+          </VStack>
+        ) : undefined
+      }
+    />
   );
 }

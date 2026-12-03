@@ -39,7 +39,7 @@ MORE CLI:
 - Shell vs brand extension points: [`UPSTREAM.md`](../UPSTREAM.md).
 
 - Shell chrome is Astryx (`AppShell` + `SideNav` in `src/components/AppShell.tsx`). Do not reintroduce custom `.app-shell` CSS.
-- **Modes:** Define is `/` (guide TOC + chapter hash nav). Create is `/create` (workspace scaffold). Switch via `ModeSwitch` in the SideNav header. Shell-owned — not a brand.md surface.
+- **Modes:** Define is `/` (guide TOC + chapter hash nav). Create is `/create` (workspace scaffold). Shell-owned — not a brand.md surface.
 - **Separate with shape and color, not lines:** prefer tonal contrast and spacing over hairline dividers (e.g. AppShell `elevated` — darker wash nav, lighter content — instead of `section` borders).
 - Brand theme: edit `src/themes/brand.ts` (maps compile output from `brand.generated.ts`). Rebuild with `npm run theme:build` (also runs in `predev` / `prebuild`).
 - **Type / space knobs:** author `--type-base`, `--type-ratio`, `--space-unit` in `brand.md` Design system. Compile derives `--font-size-sm|base|lg|xl` and `--space-1`…`7`, and emits `typeScale` into `brand.generated.ts`. Keep fluid `--font-size-display` / `--font-size-h0` authored. Document `--space-*` ≠ Astryx UI `--spacing-*` — do not alias them.

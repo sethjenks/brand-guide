@@ -2,7 +2,7 @@
 .typeface-specimen-line,
 .astryx-text.typeface-specimen-line {
   font-family: var(--typeface-specimen-font, var(--font-family-heading));
-  font-size: clamp(1.75rem, 4.5vw, 3.25rem);
+  font-size: clamp(var(--font-size-2xl), 4.5vw, 3.25rem);
   font-style: var(--typeface-specimen-style, normal);
   font-weight: var(--typeface-specimen-weight, 700);
   letter-spacing: -0.04em;
@@ -28,7 +28,7 @@
     var(--font-family-heading)
   );
   font-style: var(--type-weight-specimen-style, normal);
-  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  font-size: clamp(var(--font-size-4xl), 8vw, 5.5rem);
   letter-spacing: -0.05em;
   line-height: 1;
   max-width: 100%;
@@ -79,7 +79,11 @@
 .astryx-text.type-glyph {
   font-family: var(--type-glyph-font, var(--font-family-heading));
   font-style: var(--type-glyph-style, normal);
-  font-size: clamp(1rem, 2.8vw, 1.75rem);
+  font-size: clamp(
+    var(--font-size-base),
+    2.8vw,
+    var(--font-size-2xl)
+  );
   letter-spacing: -0.02em;
   line-height: 1;
 }
@@ -92,4 +96,23 @@
   letter-spacing: -0.03em;
   line-height: var(--type-hierarchy-leading);
   max-width: none;
+}
+
+@media (max-width: 1024px) {
+  .typeface-specimen-line,
+  .astryx-text.typeface-specimen-line,
+  .type-weight-specimen,
+  .astryx-text.type-weight-specimen,
+  .type-hierarchy-sample,
+  .astryx-text.type-hierarchy-sample {
+    max-width: 100%;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .type-weight-specimen,
+  .astryx-text.type-weight-specimen {
+    font-size: clamp(2rem, 12vw, 3.75rem);
+  }
 }

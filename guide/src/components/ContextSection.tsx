@@ -2,7 +2,7 @@ import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import { AgentLabel } from "@/components/AgentLabel";
 import { ClotheslineLeaf } from "@/components/ClotheslineLeaf";
-import { ClotheslineRow } from "@/components/ClotheslineRow";
+import { LabeledField } from "@/components/LabeledField";
 import type { SectionStatus } from "@/lib/section-status-ui";
 
 export type ContextItem = {
@@ -19,7 +19,8 @@ type ContextSectionProps = {
 };
 
 /**
- * Language → By context leaf: clothesline intro + context | guidance + example rows.
+ * Language → By context leaf: clothesline intro + context rows in the
+ * content column.
  */
 export function ContextSection({
   id = "language-context",
@@ -37,52 +38,45 @@ export function ContextSection({
       status={status}
       trailing={<AgentLabel />}
       className="audience-section context-section"
-    >
-      {items.length > 0 ? (
-        <VStack gap={8} role="list" aria-label="Tone by context">
-          {items.map((item) => (
-            <ClotheslineRow
-              key={item.context}
-              className="context-row"
-              role="listitem"
-              label={
-                <Text
-                  type="label"
-                  weight="semibold"
-                  color="primary"
-                  display="block"
-                  className="clothesline-title"
-                >
-                  {item.context}
-                </Text>
-              }
-            >
-              <VStack gap={2} className="context-content">
-                {item.guidance ? (
-                  <Text
-                    color="primary"
-                    as="p"
-                    display="block"
-                    className="measure"
-                  >
-                    {item.guidance}
-                  </Text>
-                ) : null}
-                {item.example ? (
-                  <Text
-                    color="secondary"
-                    as="p"
-                    display="block"
-                    className="measure context-example"
-                  >
-                    “{item.example}”
-                  </Text>
-                ) : null}
+      headerContent={
+        items.length > 0 ? (
+          <VStack gap={8} role="list" aria-label="Tone by context">
+            {items.map((item) => (
+              <VStack
+                key={item.context}
+                gap={0}
+                className="context-row"
+                role="listitem"
+              >
+                <LabeledField label={item.context} labelType="label" gap={2}>
+                  <VStack gap={2} className="context-content">
+                    {item.guidance ? (
+                      <Text
+                        color="primary"
+                        as="p"
+                        display="block"
+                        className="measure"
+                      >
+                        {item.guidance}
+                      </Text>
+                    ) : null}
+                    {item.example ? (
+                      <Text
+                        color="secondary"
+                        as="p"
+                        display="block"
+                        className="measure context-example"
+                      >
+                        “{item.example}”
+                      </Text>
+                    ) : null}
+                  </VStack>
+                </LabeledField>
               </VStack>
-            </ClotheslineRow>
-          ))}
-        </VStack>
-      ) : null}
-    </ClotheslineLeaf>
+            ))}
+          </VStack>
+        ) : undefined
+      }
+    />
   );
 }

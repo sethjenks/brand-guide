@@ -3,6 +3,7 @@
 import { VStack } from "@astryxdesign/core/VStack";
 import { useMediaQuery } from "@astryxdesign/core/hooks";
 import type { ReactNode } from "react";
+import { GUIDE_NARROW_QUERY } from "@/lib/guide-narrow";
 
 type GuideHeroProps = {
   /** Starter setup hero: content at top, no tall min-height. */
@@ -14,7 +15,7 @@ type GuideHeroProps = {
  * Brand / setup hero shell. Layout via VStack props; typography classes stay on children.
  */
 export function GuideHero({ setup = false, children }: GuideHeroProps) {
-  const isNarrow = useMediaQuery("(max-width: 720px)");
+  const isNarrow = useMediaQuery(GUIDE_NARROW_QUERY);
 
   return (
     <VStack

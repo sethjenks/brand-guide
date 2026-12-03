@@ -1,7 +1,11 @@
+"use client";
+
 import { Section } from "@astryxdesign/core/Section";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
+import { useMediaQuery } from "@astryxdesign/core/hooks";
 import type { ReactNode } from "react";
+import { GUIDE_NARROW_QUERY } from "@/lib/guide-narrow";
 import "@/styles/flourish/graphic-statement.css";
 
 type GraphicStatementProps = {
@@ -25,10 +29,12 @@ export function GraphicStatement({
   children,
   footer,
 }: GraphicStatementProps) {
+  const isNarrow = useMediaQuery(GUIDE_NARROW_QUERY);
+
   return (
     <Section
       variant="transparent"
-      padding={8}
+      padding={isNarrow ? 4 : 8}
       maxWidth="none"
       className="graphic-statement"
       aria-label={label}

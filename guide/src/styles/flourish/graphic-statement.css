@@ -11,7 +11,7 @@
   line-height: 1.15;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 768px) {
   .graphic-statement-text {
     max-width: 100%;
   }

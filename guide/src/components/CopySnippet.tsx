@@ -1,12 +1,9 @@
 "use client";
 
 import { Card } from "@astryxdesign/core/Card";
-import { Divider } from "@astryxdesign/core/Divider";
 import { HStack } from "@astryxdesign/core/HStack";
 import { IconButton } from "@astryxdesign/core/IconButton";
 import { Text } from "@astryxdesign/core/Text";
-import { VStack } from "@astryxdesign/core/VStack";
-import { useMediaQuery } from "@astryxdesign/core/hooks";
 import { useEffect, useRef, useState } from "react";
 import { Clothesline } from "@/components/Clothesline";
 import { Icons } from "@/components/icons";
@@ -23,7 +20,7 @@ type CopyFeedback = "idle" | "copied" | "failed";
 
 /**
  * Clothesline-style snippet: label left, panel on the right.
- * Stacks to a single column below 720px via useMediaQuery.
+ * Responsive stacking is owned by the shared Clothesline primitive.
  */
 export function CopySnippet({
   id,
@@ -32,7 +29,6 @@ export function CopySnippet({
 }: CopySnippetProps) {
   const [feedback, setFeedback] = useState<CopyFeedback>("idle");
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const isNarrow = useMediaQuery("(max-width: 720px)");
 
   useEffect(() => {
     return () => {
@@ -120,24 +116,6 @@ export function CopySnippet({
       </pre>
     </Card>
   );
-
-  if (isNarrow) {
-    return (
-      <VStack
-        as="section"
-        id={id}
-        gap={4}
-        width="100%"
-        className="clothesline clothesline-grid-section"
-        aria-labelledby={id ? `${id}-title` : undefined}
-        style={{ marginTop: "var(--section-gap)" }}
-      >
-        <Divider variant="strong" />
-        {titleNode}
-        {panel}
-      </VStack>
-    );
-  }
 
   return (
     <Clothesline

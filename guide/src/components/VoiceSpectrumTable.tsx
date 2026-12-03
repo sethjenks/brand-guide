@@ -1,22 +1,25 @@
+"use client";
+
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
+import { useMediaQuery } from "@astryxdesign/core/hooks";
 import type { VoiceSpectrumRow } from "@/lib/brand-types";
+import { GUIDE_NARROW_QUERY } from "@/lib/guide-narrow";
 import "@/styles/flourish/voice-spectrum.css";
 
 type VoiceSpectrumTableProps = {
   rows: readonly VoiceSpectrumRow[];
 };
 
-const VIEW_W = 720;
+const DESKTOP_VIEW_W = 720;
+const NARROW_VIEW_W = 360;
 const VIEW_H = 88;
 const TRACK_Y = 28;
 const LABEL_Y = 54;
-const X0 = 56;
-const X1 = VIEW_W - 56;
 const STEP_COUNT = 5;
 
-function stepX(index: number): number {
-  return X0 + (index / (STEP_COUNT - 1)) * (X1 - X0);
+function stepX(index: number, x0: number, x1: number): number {
+  return x0 + (index / (STEP_COUNT - 1)) * (x1 - x0);
 }
 
 /** Soft-wrap a step label for SVG (prefer breaking on spaces). */
@@ -38,10 +41,19 @@ function wrapLabel(label: string): [string] | [string, string] {
   return [label.slice(0, breakAt), label.slice(breakAt + 1)];
 }
 
-function SpectrumRowSvg({ row }: { row: VoiceSpectrumRow }) {
+function SpectrumRowSvg({
+  row,
+  narrow,
+}: {
+  row: VoiceSpectrumRow;
+  narrow: boolean;
+}) {
+  const viewWidth = narrow ? NARROW_VIEW_W : DESKTOP_VIEW_W;
+  const x0 = narrow ? 28 : 56;
+  const x1 = viewWidth - x0;
   const hasRange = row.end >= row.start && row.end >= 0;
-  const tickXs = row.steps.map((_, i) => stepX(i));
-  const span = (X1 - X0) / (STEP_COUNT - 1);
+  const tickXs = row.steps.map((_, i) => stepX(i, x0, x1));
+  const span = (x1 - x0) / (STEP_COUNT - 1);
   const rangeLeft = hasRange ? tickXs[row.start]! - span * 0.32 : 0;
   const rangeRight = hasRange ? tickXs[row.end]! + span * 0.32 : 0;
   const rangeWidth = Math.max(rangeRight - rangeLeft, 10);
@@ -54,7 +66,7 @@ function SpectrumRowSvg({ row }: { row: VoiceSpectrumRow }) {
   return (
     <svg
       className="voice-spectrum-svg"
-      viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+      viewBox={`0 0 ${viewWidth} ${VIEW_H}`}
       role="img"
       aria-label={
         rangeLabel
@@ -64,9 +76,9 @@ function SpectrumRowSvg({ row }: { row: VoiceSpectrumRow }) {
     >
       <line
         className="vs-track"
-        x1={X0}
+        x1={x0}
         y1={TRACK_Y}
-        x2={X1}
+        x2={x1}
         y2={TRACK_Y}
       />
 
@@ -119,6 +131,7 @@ function SpectrumRowSvg({ row }: { row: VoiceSpectrumRow }) {
 }
 
 export function VoiceSpectrumTable({ rows }: VoiceSpectrumTableProps) {
+  const isNarrow = useMediaQuery(GUIDE_NARROW_QUERY);
   if (!rows.length) return null;
 
   return (
@@ -146,7 +159,7 @@ export function VoiceSpectrumTable({ rows }: VoiceSpectrumTableProps) {
           >
             {row.label}
           </Text>
-          <SpectrumRowSvg row={row} />
+          <SpectrumRowSvg row={row} narrow={isNarrow} />
         </div>
       ))}
     </VStack>

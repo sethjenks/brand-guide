@@ -1440,30 +1440,31 @@ export default function Home() {
               title="We say / never"
               status={sectionStatusById["language-we-say"]}
               className="clothesline-grid-section"
-            >
-              <VStack gap={8} width="100%">
-                {brand.voice.weSay.map((row) => (
-                  <DoDontColumns
-                    key={`${row.say}-${row.never}`}
-                    gap={8}
-                    do={
-                      <LabeledField label="We say" labelType="label" gap={3}>
-                        <Text weight="bold" color="primary" as="p" display="block">
-                          {row.say}
-                        </Text>
-                      </LabeledField>
-                    }
-                    dont={
-                      <LabeledField label="Never" labelType="label" gap={3}>
-                        <Text weight="bold" color="primary" as="p" display="block">
-                          {row.never}
-                        </Text>
-                      </LabeledField>
-                    }
-                  />
-                ))}
-              </VStack>
-            </ClotheslineLeaf>
+              headerContent={
+                <VStack gap={8} width="100%">
+                  {brand.voice.weSay.map((row) => (
+                    <DoDontColumns
+                      key={`${row.say}-${row.never}`}
+                      gap={8}
+                      do={
+                        <LabeledField label="We say" labelType="label" gap={3}>
+                          <Text weight="bold" color="primary" as="p" display="block">
+                            {row.say}
+                          </Text>
+                        </LabeledField>
+                      }
+                      dont={
+                        <LabeledField label="Never" labelType="label" gap={3}>
+                          <Text weight="bold" color="primary" as="p" display="block">
+                            {row.never}
+                          </Text>
+                        </LabeledField>
+                      }
+                    />
+                  ))}
+                </VStack>
+              }
+            />
           ) : null}
 
           <VoiceSpectrumSection
@@ -1499,7 +1500,7 @@ export default function Home() {
           >
             <AssetStage aria-label="Logo background collage">
               <Grid
-                columns={2}
+                columns={{ minWidth: 160, max: 2, repeat: "fit" }}
                 gap={3}
                 className="logo-collage"
                 aria-label="Logo history collage"
@@ -2141,17 +2142,18 @@ export default function Home() {
               id="system-components"
               title="Components"
               className="clothesline-grid-section"
-            >
-              <VStack gap={5} width="100%">
-                {systemComponents.map((component) => (
-                  <LabeledField key={component.name} label={component.name}>
-                    <Text color="secondary" as="p" display="block">
-                      {component.usage}
-                    </Text>
-                  </LabeledField>
-                ))}
-              </VStack>
-            </ClotheslineLeaf>
+              headerContent={
+                <VStack gap={5} width="100%">
+                  {systemComponents.map((component) => (
+                    <LabeledField key={component.name} label={component.name}>
+                      <Text color="secondary" as="p" display="block">
+                        {component.usage}
+                      </Text>
+                    </LabeledField>
+                  ))}
+                </VStack>
+              }
+            />
           ) : null}
 
           {showLeaf("system-grid") && brand.system?.grid?.trim() ? (

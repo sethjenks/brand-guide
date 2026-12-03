@@ -1,5 +1,10 @@
+"use client";
+
 import { Grid, GridSpan } from "@astryxdesign/core/Grid";
+import { VStack } from "@astryxdesign/core/VStack";
+import { useMediaQuery } from "@astryxdesign/core/hooks";
 import type { ReactNode } from "react";
+import { GUIDE_NARROW_QUERY } from "@/lib/guide-narrow";
 
 type ClotheslineRowGap = 0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10;
 
@@ -25,6 +30,23 @@ export function ClotheslineRow({
   columnGap = 6,
   role,
 }: ClotheslineRowProps) {
+  const isNarrow = useMediaQuery(GUIDE_NARROW_QUERY);
+
+  if (isNarrow) {
+    return (
+      <VStack
+        gap={gap}
+        width="100%"
+        align="stretch"
+        className={className}
+        role={role}
+      >
+        {label}
+        {children}
+      </VStack>
+    );
+  }
+
   return (
     <Grid
       columns={3}

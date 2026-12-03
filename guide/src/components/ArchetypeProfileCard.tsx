@@ -64,7 +64,7 @@ function ProfileFields({ profile }: { profile: ArchetypeProfile }) {
 
   return (
     <Grid
-      columns={3}
+      columns={{ minWidth: 180, max: 3, repeat: "fit" }}
       gap={6}
       columnGap={8}
       align="start"
@@ -157,7 +157,7 @@ export function ArchetypeProfileCard({
 
   const compactFields = (
     <Grid
-      columns={2}
+      columns={{ minWidth: 160, max: 2, repeat: "fit" }}
       gap={5}
       columnGap={6}
       align="start"

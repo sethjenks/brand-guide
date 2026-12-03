@@ -1,10 +1,14 @@
+"use client";
+
 import { Divider } from "@astryxdesign/core/Divider";
 import { Grid, GridSpan } from "@astryxdesign/core/Grid";
 import { HStack } from "@astryxdesign/core/HStack";
 import { StackItem } from "@astryxdesign/core/Stack";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
+import { useMediaQuery } from "@astryxdesign/core/hooks";
 import type { CSSProperties, ElementType, ReactNode } from "react";
+import { GUIDE_NARROW_QUERY } from "@/lib/guide-narrow";
 
 type ClotheslineProps = {
   /** Left-column title (string → bold Text; or pass a Heading). */
@@ -36,6 +40,7 @@ export function Clothesline({
   "aria-labelledby": ariaLabelledBy,
   "aria-label": ariaLabel,
 }: ClotheslineProps) {
+  const isNarrow = useMediaQuery(GUIDE_NARROW_QUERY);
   const titleNode =
     typeof title === "string" ? (
       <Text
@@ -68,6 +73,26 @@ export function Clothesline({
     ) : (
       children
     );
+  const layout = isNarrow ? (
+    <VStack gap={4} width="100%" align="stretch">
+      <VStack gap={0} className="clothesline-title-slot">
+        {titleNode}
+      </VStack>
+      {content}
+    </VStack>
+  ) : (
+    <Grid
+      columns={3}
+      gap={4}
+      columnGap={6}
+      align={action != null ? "center" : "start"}
+    >
+      <VStack gap={0} className="clothesline-title-slot">
+        {titleNode}
+      </VStack>
+      <GridSpan columns={2}>{content}</GridSpan>
+    </Grid>
+  );
 
   return (
     <VStack
@@ -81,17 +106,7 @@ export function Clothesline({
       aria-label={ariaLabel}
     >
       <Divider variant="strong" />
-      <Grid
-        columns={3}
-        gap={4}
-        columnGap={6}
-        align={action != null ? "center" : "start"}
-      >
-        <VStack gap={0} className="clothesline-title-slot">
-          {titleNode}
-        </VStack>
-        <GridSpan columns={2}>{content}</GridSpan>
-      </Grid>
+      {layout}
     </VStack>
   );
 }

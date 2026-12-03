@@ -27,7 +27,7 @@
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 768px) {
   .chapter-header {
     min-height: min(50vh, 24rem);
     padding-block: var(--space-5);
@@ -39,7 +39,7 @@
   min-height: min(36vh, 18rem);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 768px) {
   [data-setup="starter"] .chapter-header {
     min-height: min(28vh, 14rem);
   }

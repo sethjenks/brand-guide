@@ -1,8 +1,12 @@
+"use client";
+
 import { Grid } from "@astryxdesign/core/Grid";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
+import { useMediaQuery } from "@astryxdesign/core/hooks";
 import { AssetStage } from "@/components/AssetStage";
 import { ClotheslineLeaf } from "@/components/ClotheslineLeaf";
+import { GUIDE_NARROW_QUERY } from "@/lib/guide-narrow";
 import type { SectionStatus } from "@/lib/section-status-ui";
 
 export type PhotographyCategoryNavItem = {
@@ -34,6 +38,7 @@ export function PhotographyCategoriesSection({
   className,
   status,
 }: PhotographyCategoriesSectionProps) {
+  const isNarrow = useMediaQuery(GUIDE_NARROW_QUERY);
   if (items.length === 0) return null;
 
   return (
@@ -62,7 +67,7 @@ export function PhotographyCategoriesSection({
             <VStack gap={2} width="100%">
               <AssetStage
                 aria-label={item.alt ?? item.label}
-                minHeight={280}
+                minHeight={isNarrow ? 180 : 280}
                 className="photo-category-tile-stage"
               >
                 {item.src ? (

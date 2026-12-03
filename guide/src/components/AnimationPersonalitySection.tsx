@@ -52,7 +52,7 @@ export function AnimationPersonalitySection({
     >
       {items.length > 0 ? (
         <Grid
-          columns={2}
+          columns={{ minWidth: 240, max: 2, repeat: "fit" }}
           gap={8}
           columnGap={8}
           align="start"

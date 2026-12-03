@@ -11,6 +11,7 @@
  * ───────────────────────────────────────────────────────── */
 
 import { AppShell as AstryxAppShell } from "@astryxdesign/core/AppShell";
+import { useMediaQuery } from "@astryxdesign/core/hooks";
 import { Section } from "@astryxdesign/core/Section";
 import { HStack } from "@astryxdesign/core/HStack";
 import {
@@ -35,15 +36,14 @@ import {
 } from "react";
 import { flattenNavSectionIds, type GuideMode } from "@/lib/nav";
 import type { NavGroup, NavItem } from "@/lib/brand-types";
+import { GUIDE_NARROW_QUERY } from "@/lib/guide-narrow";
 import type {
   ChapterStatusAggregate,
   SectionStatus,
   SectionStatusMap,
 } from "@/lib/section-status-ui";
 import { sectionNeedsWork, worse } from "@/lib/section-status-ui";
-import { ModeSwitch } from "@/components/ModeSwitch";
 import { SectionStatusShape } from "@/components/SectionStatusShape";
-import { useRouter } from "next/navigation";
 
 type AppShellProps = {
   brandName: string;
@@ -165,7 +165,6 @@ export function AppShell({
   chapterStatus,
   quietLeafStatus = false,
 }: AppShellProps) {
-  const router = useRouter();
   const isDefine = mode === "define";
   const sectionIds = useMemo(
     () => (isDefine ? flattenNavSectionIds(groups) : []),
@@ -184,11 +183,13 @@ export function AppShell({
     return map;
   }, [chapterStatus, isDefine]);
   const reduceMotion = useReducedMotion();
+  const isNarrow = useMediaQuery(GUIDE_NARROW_QUERY);
 
   const [activeId, setActiveId] = useState<string>(
     isDefine ? TOP_SECTION_ID : (groups[0]?.items[0]?.id ?? groups[0]?.id ?? ""),
   );
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [navWidth, setNavWidth] = useState(DEFAULT_NAV_WIDTH);
   /** Spring only on collapse toggle; resize stays 1:1 with the drag. */
   const [railTransition, setRailTransition] = useState<Transition>({
@@ -199,18 +200,6 @@ export function AppShell({
   );
   /** False until localStorage prefs are applied post-mount (avoids SSR mismatch). */
   const [prefsReady, setPrefsReady] = useState(false);
-
-  const onModeChange = useCallback(
-    (next: GuideMode) => {
-      if (next === mode) return;
-      if (next === "create") {
-        router.push("/create");
-        return;
-      }
-      router.push("/#top");
-    },
-    [mode, router],
-  );
 
   const onCollapsedChange = useCallback(
     (next: boolean) => {
@@ -306,68 +295,58 @@ export function AppShell({
 
   const onNavigate = useCallback((itemId: string) => {
     setActiveId(itemId);
+    setMobileNavOpen(false);
   }, []);
 
   const contentTransition = reduceMotion
     ? { duration: 0 }
     : NAV_CONTENT.spring;
+  const railCollapsed = !isNarrow && collapsed;
 
   const headingHref = isDefine ? "#top" : "/create";
   const subheading = isDefine ? "Brand Guide" : "Create";
   const statusById = isDefine ? sectionStatusById : undefined;
 
-  const sideNav = (
-    <motion.div
-      className="brand-guide-sidenav-motion"
-      initial={false}
-      animate={{ width: collapsed ? COLLAPSED_NAV_WIDTH : navWidth }}
-      transition={railTransition}
-    >
-      <SideNav
-        collapsible={{
-          isCollapsed: collapsed,
-          onCollapsedChange: onCollapsedChange,
-          hasButton: false,
-        }}
-        resizable={{
-          defaultWidth: navWidth,
-          minWidth: 200,
-          maxWidth: 360,
-          onWidthChange: (width) => {
-            // Collapse reports 0 — keep the last expanded width for reopen.
-            // Same width on expand restore: leave the collapse spring alone.
-            if (width <= 0 || width === navWidth) return;
-            setRailTransition({ duration: 0 });
-            setNavWidth(width);
-          },
-        }}
-        header={
-          <VStack gap={2} align="stretch">
+  const sideNavContent = (
+    <SideNav
+      collapsible={
+        isNarrow
+          ? false
+          : {
+              isCollapsed: collapsed,
+              onCollapsedChange: onCollapsedChange,
+              hasButton: false,
+            }
+      }
+      resizable={
+        isNarrow
+          ? false
+          : {
+              defaultWidth: navWidth,
+              minWidth: 200,
+              maxWidth: 360,
+              onWidthChange: (width) => {
+                // Collapse reports 0 — keep the last expanded width for reopen.
+                // Same width on expand restore: leave the collapse spring alone.
+                if (width <= 0 || width === navWidth) return;
+                setRailTransition({ duration: 0 });
+                setNavWidth(width);
+              },
+            }
+      }
+      header={
+        <VStack gap={2} align="stretch">
+          {!isNarrow ? (
             <HStack hAlign="start" vAlign="center">
               <SideNavCollapseButton />
             </HStack>
-            <AnimatePresence initial={false}>
-              {!collapsed ? (
-                <motion.div
-                  key="sidenav-mode-switch"
-                  initial={{ opacity: 0, x: -NAV_CONTENT.offsetX }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -NAV_CONTENT.offsetX }}
-                  transition={{
-                    ...contentTransition,
-                    delay: reduceMotion ? 0 : TIMING.heading / 1000,
-                  }}
-                >
-                  <ModeSwitch mode={mode} onModeChange={onModeChange} />
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
-            <AnimatePresence initial={false}>
-              {!collapsed ? (
-                <motion.div
+          ) : null}
+          <AnimatePresence initial={false}>
+            {!railCollapsed ? (
+              <motion.div
                   key="sidenav-heading"
                   className={
-                    isDefine && activeId === TOP_SECTION_ID
+                    isDefine && activeId === TOP_SECTION_ID && !isNarrow
                       ? "brand-guide-sidenav-heading is-current"
                       : "brand-guide-sidenav-heading"
                   }
@@ -388,12 +367,12 @@ export function AppShell({
                     subheading={subheading}
                     subheadingHref={headingHref}
                   />
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
-          </VStack>
-        }
-      >
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
+        </VStack>
+      }
+    >
         {groups.map((group, index) => {
           const isOpen = openGroupIds.has(group.id);
           const chapterAgg = isDefine ? chapterById.get(group.id) : undefined;
@@ -403,7 +382,7 @@ export function AppShell({
               key={group.id}
               initial={false}
               animate={
-                collapsed
+                railCollapsed
                   ? { opacity: 0, x: -NAV_CONTENT.offsetX }
                   : { opacity: 1, x: 0 }
               }
@@ -411,13 +390,13 @@ export function AppShell({
                 ...contentTransition,
                 delay: reduceMotion
                   ? 0
-                  : collapsed
+                  : railCollapsed
                     ? 0
                     : TIMING.items / 1000 + index * NAV_CONTENT.stagger,
               }}
               style={{
                 // Keep layout for SideNav nesting; hide from hit-testing when collapsed.
-                pointerEvents: collapsed ? "none" : "auto",
+                pointerEvents: railCollapsed ? "none" : "auto",
               }}
             >
               <SideNavItem
@@ -509,7 +488,19 @@ export function AppShell({
             </motion.div>
           );
         })}
-      </SideNav>
+    </SideNav>
+  );
+
+  const sideNav = isNarrow ? (
+    sideNavContent
+  ) : (
+    <motion.div
+      className="brand-guide-sidenav-motion"
+      initial={false}
+      animate={{ width: collapsed ? COLLAPSED_NAV_WIDTH : navWidth }}
+      transition={railTransition}
+    >
+      {sideNavContent}
     </motion.div>
   );
 
@@ -519,6 +510,11 @@ export function AppShell({
       variant="elevated"
       contentPadding={0}
       sideNav={sideNav}
+      mobileNav={{
+        breakpoint: "md",
+        isOpen: mobileNavOpen,
+        onOpenChange: setMobileNavOpen,
+      }}
     >
       <Section variant="transparent" padding={0} maxWidth="none" width="100%">
         {children}

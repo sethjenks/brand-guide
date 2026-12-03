@@ -21,7 +21,7 @@ type DontGridGap = 0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10;
 
 type DontGridProps = {
   items: readonly DontGridItem[];
-  /** Fixed column count; defaults to 3. */
+  /** Maximum responsive column count; defaults to 3. */
   columns?: number;
   gap?: DontGridGap;
   /** Width/height ratio for each specimen; defaults to 4/3. */
@@ -46,7 +46,7 @@ export function DontGrid({
 
   return (
     <Grid
-      columns={columns}
+      columns={{ minWidth: 160, max: columns, repeat: "fit" }}
       gap={gap}
       width="100%"
       aria-label={ariaLabel}
