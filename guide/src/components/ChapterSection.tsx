@@ -16,6 +16,7 @@ export function ChapterSection({ id, title, children }: ChapterSectionProps) {
       as="section"
       id={id}
       aria-label={title}
+      tabIndex={-1}
       gap={0}
       width="100%"
       style={chapterSectionStyle}

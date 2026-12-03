@@ -24,7 +24,8 @@ export function GuideHero({ setup = false, children }: GuideHeroProps) {
       gap={0}
       width="100%"
       justify={setup ? "start" : "end"}
-      minHeight={setup || isNarrow ? undefined : "min(70vh, 36rem)"}
+      tabIndex={-1}
+      minHeight={setup || isNarrow ? undefined : "min(70svh, 36rem)"}
       style={{
         position: "relative",
         paddingBlockStart: setup

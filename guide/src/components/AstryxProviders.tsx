@@ -2,6 +2,7 @@
 
 import { LinkProvider } from "@astryxdesign/core/Link";
 import { Theme } from "@astryxdesign/core/theme";
+import { MotionConfig } from "motion/react";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { brandGuideTheme } from "@/themes/brand-guide";
@@ -38,7 +39,9 @@ function GuideLink({
 export function AstryxProviders({ children }: AstryxProvidersProps) {
   return (
     <Theme theme={brandGuideTheme} mode="light">
-      <LinkProvider component={GuideLink}>{children}</LinkProvider>
+      <MotionConfig reducedMotion="user">
+        <LinkProvider component={GuideLink}>{children}</LinkProvider>
+      </MotionConfig>
     </Theme>
   );
 }

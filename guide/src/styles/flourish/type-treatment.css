@@ -18,7 +18,7 @@
 
 .type-treatment-display {
   font-size: clamp(var(--font-size-5xl), 12vw, 7.5rem);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   letter-spacing: -0.05em;
   line-height: 0.85;
   max-width: 100%;

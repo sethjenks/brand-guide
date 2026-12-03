@@ -70,6 +70,8 @@ export function PhotographyCategorySection({
               src={heroSrc}
               alt={heroAlt ?? title}
               className="photo-category-hero-media"
+              loading="lazy"
+              decoding="async"
             />
           ) : (
             <EmptyMedia label="Add category hero" />

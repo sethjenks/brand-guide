@@ -69,6 +69,8 @@ export function LogoUseItem({
               src={src}
               alt={alt || title}
               className="logo-use-item-media"
+              loading="lazy"
+              decoding="async"
             />
           ) : (
             children

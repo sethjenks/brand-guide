@@ -162,6 +162,7 @@ function RevealDemo({ playKey, reduceMotion }: MotionDemoContext) {
         }}
         transition={{ duration: duration(reduceMotion, 0.35), ease: [0.4, 0, 0.2, 1] }}
         style={{ overflow: "hidden", width: "100%" }}
+        {...(open ? {} : { inert: true })}
       >
         <Text color="secondary">Extra detail stays in place.</Text>
       </motion.div>
@@ -202,6 +203,7 @@ function AccordionDemo({ playKey, reduceMotion }: MotionDemoContext) {
                 ease: [0.4, 0, 0.2, 1],
               }}
               style={{ overflow: "hidden" }}
+              {...(expanded ? {} : { inert: true })}
             >
               <Text color="secondary">{label} settles as the other closes.</Text>
             </motion.div>

@@ -7,6 +7,8 @@ type AssetStageProps = {
   children: ReactNode;
   /** Accessible name for the stage region. */
   "aria-label"?: string;
+  /** Hide decorative stages from the accessibility tree. */
+  "aria-hidden"?: boolean;
   className?: string;
   /** Minimum height of the stage; numbers are px. */
   minHeight?: number;
@@ -18,6 +20,7 @@ type AssetStageProps = {
 export function AssetStage({
   children,
   "aria-label": ariaLabel = "Asset",
+  "aria-hidden": ariaHidden,
   className,
   minHeight = 420,
 }: AssetStageProps) {
@@ -27,7 +30,8 @@ export function AssetStage({
       padding={8}
       maxWidth="none"
       minHeight={minHeight}
-      aria-label={ariaLabel}
+      aria-hidden={ariaHidden}
+      aria-label={ariaHidden ? undefined : ariaLabel}
       className={["asset-stage", className].filter(Boolean).join(" ")}
       style={{
         border: "1px solid var(--color-border)",

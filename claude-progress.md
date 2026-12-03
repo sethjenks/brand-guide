@@ -10,6 +10,39 @@
 
 ## Session Record
 
+### 2026-12-02 — Touch and accessibility (inspired-touch-and-accessibility)
+
+- **Goal:** Keyboard, touch, and AT baseline on Define `/`, Create `/create`, and 404 — hover never required, 44px hits, hidden UI out of the tab order.
+- **Completed:** Hash targets take focus (`tabIndex={-1}` + `hashchange`); collapsed motion panels `inert`; sidenav rows/chevrons and Open/Close navigation at 44px; closed mobile drawer `inert`; skip link unclips on `:focus` (StyleX specificity); archetype wheel is `role="group"` with keyboard-selectable segments; decorative photo tiles `aria-hidden`. Hover stays behind `(hover: hover) and (pointer: fine)` in guide CSS.
+- **Verification run:** `npx tsc --noEmit` (pass); `npm run lint --prefix guide` (0 errors, 10 existing `no-img-element` warnings). Browser: `#strategy-audience` receives focus; collapsed LANGUAGE children `parentInert`; closed mobile drawer drops STRATEGY from the interactive tree (82 refs) and re-enters when Open navigation is expanded; hamburger 44×44; 404 “Back to the guide” 44px; Create empty state + skip.
+- **Verification tier:** Shell/guide UI — desktop and ~687px drawer in the in-editor browser. Not VoiceOver or a physical phone.
+- **Evidence recorded:** this log; not a `feature_list.json` item.
+- **Commits:** none (not requested).
+- **Known risks:** Astryx kit `:hover` remains ungated (do not fork). Skip visibility depends on real Tab/` :focus-visible` (CDP `focus()` does not match `:focus`). Copy “Copied” live region is `sr-only`; the icon change is the visible feedback.
+- **Next best action:** TOKEN-001 — replace the 16 literals that already match existing tokens.
+
+### 2026-12-02 — Prep-for-prod sweep (inspired-prep-for-prod)
+
+- **Goal:** Full ship-check of Define `/` and Create `/create` (lanes A–I). `/` is a public shareable guide, so marketing/SEO ran.
+- **Completed:** Viewport + `theme-color` `#dcdcdc` + `color-scheme: light`; skip via Astryx AppShell; collapsed SideNav `inert`; copy live regions; `error.tsx` / `not-found.tsx`; robots + sitemap; hover gated; reduced-motion opt-in; `svh` chapter/hero mins; lazy images; MotionConfig `reducedMotion="user"`.
+- **Verification run:** `npx tsc --noEmit` (pass); `npm run lint` (0 errors, 10 existing `no-img-element` warnings); `npm test` (7 pass); `npm run build` (pass; `/`, `/create`, `/robots.txt`, `/sitemap.xml` static). Browser on production `next start :3002`: `/`, `/create` empty state, `/does-not-exist`, collapse hides nav from AT, sitemap 200 XML, one skip link.
+- **Verification tier:** Shell/guide UI — production HTML + desktop browser. Not hardware.
+- **Evidence recorded:** this log; not a `feature_list.json` item.
+- **Commits:** none (not requested).
+- **Known risks:** OG image and brand favicon still default; sidebar prefs still hydrate post-mount; Astryx `:hover` is ungated; `next/image` remains PERF-001. Production build invalidated the running `npm run dev` Turbopack cache — restart the dev server.
+- **Next best action:** TOKEN-001 — replace the 16 literals that already match existing tokens.
+
+### 2026-12-02 — UI polish pass (inspired-ui-polish)
+
+- **Goal:** Tighten interaction, type, and empty-state details without changing the brand-book layout.
+- **Completed:** Named chrome tokens for bold/focus/z-index/hairline; tabular numbers on copyable values; 40px copy/icon hit areas with `scale(0.96)` press; neutral focus rings; `text-wrap: balance` on display headings; Create empty state now has a headline. Decorative flourishes are inert.
+- **Verification run:** `npx tsc --noEmit` (pass); `npm run lint --prefix guide` (0 errors, 10 existing image warnings); browser on `/` (hero, copy prompt, Color chapter + Ink tile) and `/create` (empty state) at desktop; Create at 390px stacked.
+- **Verification tier:** Shell/guide UI — browser spot-check of Define and Create.
+- **Evidence recorded:** this log; not a `feature_list.json` item.
+- **Commits:** none (not requested).
+- **Known risks:** Press scale and hit-area extensions are CSS-only; Astryx internal hover styles are unchanged. TOKEN-001 remains next in the harness queue.
+- **Next best action:** TOKEN-001 — replace the 16 literals that already match existing tokens.
+
 ### 2026-09-02 — A11Y-001 jsx-a11y lint gate
 
 - **Goal:** Make source-level accessibility regressions fail locally, in the session harness, and in CI.

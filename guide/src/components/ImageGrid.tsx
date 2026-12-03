@@ -82,6 +82,8 @@ export function ImageGrid({
                     src={item.src}
                     alt={item.alt ?? ""}
                     className="image-grid-media"
+                    loading="lazy"
+                    decoding="async"
                   />
                 ) : (
                   <HStack

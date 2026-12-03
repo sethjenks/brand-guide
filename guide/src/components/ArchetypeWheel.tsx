@@ -94,8 +94,8 @@ export function ArchetypeWheel({
     <figure className={rootClass}>
       <svg
         viewBox="0 0 400 400"
-        role="img"
-        aria-label="Interactive brand archetype wheel. Hover or select a segment to preview."
+        role="group"
+        aria-label="Brand archetype wheel. Select a segment to preview."
       >
         <defs>
           {ARCHETYPE_SEGMENTS.map((segment, index) => {

@@ -6,6 +6,7 @@ import { IconButton } from "@astryxdesign/core/IconButton";
 import { Text } from "@astryxdesign/core/Text";
 import { useEffect, useRef, useState } from "react";
 import { Clothesline } from "@/components/Clothesline";
+import { CopyLiveStatus } from "@/components/CopyLiveStatus";
 import { Icons } from "@/components/icons";
 
 type CopySnippetProps = {
@@ -89,9 +90,11 @@ export function CopySnippet({
           margin: "calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) var(--space-1) 0",
         }}
       >
+        <CopyLiveStatus status={feedback} />
         <IconButton
           variant="ghost"
           size="sm"
+          className="hit-target-sm"
           label="Copy"
           tooltip={tooltip}
           icon={

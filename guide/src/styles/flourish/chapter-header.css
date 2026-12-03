@@ -2,7 +2,7 @@
 .chapter-header {
   background: var(--color-background-inverted);
   color: var(--color-background-surface);
-  min-height: min(72vh, 40rem);
+  min-height: min(72svh, 40rem);
   width: calc(100% + 2 * var(--guide-pad-inline));
   margin-inline: calc(-1 * var(--guide-pad-inline));
   margin-bottom: var(--section-gap);
@@ -16,31 +16,32 @@
   max-width: 10ch;
   font-family: var(--font-family-heading);
   font-size: var(--font-size-h0);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   letter-spacing: -0.055em;
   line-height: 0.9;
+  text-wrap: balance;
 }
 
 @media (max-width: 1024px) {
   .chapter-header {
-    min-height: min(60vh, 32rem);
+    min-height: min(60svh, 32rem);
   }
 }
 
 @media (max-width: 768px) {
   .chapter-header {
-    min-height: min(50vh, 24rem);
+    min-height: min(50svh, 24rem);
     padding-block: var(--space-5);
   }
 }
 
 /* Starter kit: shorter openers so placeholder-dense books scroll less. */
 [data-setup="starter"] .chapter-header {
-  min-height: min(36vh, 18rem);
+  min-height: min(36svh, 18rem);
 }
 
 @media (max-width: 768px) {
   [data-setup="starter"] .chapter-header {
-    min-height: min(28vh, 14rem);
+    min-height: min(28svh, 14rem);
   }
 }

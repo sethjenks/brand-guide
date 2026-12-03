@@ -7,9 +7,16 @@ import { CREATE_NAV } from "@/lib/nav";
 
 export function generateMetadata(): Metadata {
   const brand = loadBrand();
+  const title = `${brand.name} — Create`;
+  const description = `Create assets from the ${brand.name} brand.`;
   return {
-    title: `${brand.name} — Create`,
-    description: `Create assets from the ${brand.name} brand.`,
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "website",
+    },
   };
 }
 

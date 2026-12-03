@@ -293,6 +293,21 @@ export function AppShell({
     return () => window.removeEventListener("hashchange", onHashChange);
   }, [isDefine, sectionIds, syncActiveFromScroll]);
 
+  useEffect(() => {
+    const focusHashTarget = () => {
+      const id = window.location.hash.replace(/^#/, "");
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (el instanceof HTMLElement) {
+        el.focus({ preventScroll: true });
+      }
+    };
+
+    window.addEventListener("hashchange", focusHashTarget);
+    focusHashTarget();
+    return () => window.removeEventListener("hashchange", focusHashTarget);
+  }, []);
+
   const onNavigate = useCallback((itemId: string) => {
     setActiveId(itemId);
     setMobileNavOpen(false);
@@ -338,7 +353,7 @@ export function AppShell({
         <VStack gap={2} align="stretch">
           {!isNarrow ? (
             <HStack hAlign="start" vAlign="center">
-              <SideNavCollapseButton />
+              <SideNavCollapseButton className="hit-target-sm" />
             </HStack>
           ) : null}
           <AnimatePresence initial={false}>
@@ -356,9 +371,6 @@ export function AppShell({
                   transition={{
                     ...contentTransition,
                     delay: reduceMotion ? 0 : TIMING.heading / 1000,
-                  }}
-                  onClick={() => {
-                    if (isDefine) onNavigate(TOP_SECTION_ID);
                   }}
                 >
                   <SideNavHeading
@@ -394,6 +406,7 @@ export function AppShell({
                     ? 0
                     : TIMING.items / 1000 + index * NAV_CONTENT.stagger,
               }}
+              {...(railCollapsed ? { inert: true } : {})}
               style={{
                 // Keep layout for SideNav nesting; hide from hit-testing when collapsed.
                 pointerEvents: railCollapsed ? "none" : "auto",
@@ -492,7 +505,7 @@ export function AppShell({
   );
 
   const sideNav = isNarrow ? (
-    sideNavContent
+    <div inert={!mobileNavOpen || undefined}>{sideNavContent}</div>
   ) : (
     <motion.div
       className="brand-guide-sidenav-motion"
@@ -516,7 +529,13 @@ export function AppShell({
         onOpenChange: setMobileNavOpen,
       }}
     >
-      <Section variant="transparent" padding={0} maxWidth="none" width="100%">
+      <Section
+        id="main"
+        variant="transparent"
+        padding={0}
+        maxWidth="none"
+        width="100%"
+      >
         {children}
       </Section>
     </AstryxAppShell>

@@ -7,6 +7,7 @@ import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import { useEffect, useId, useRef, useState } from "react";
 import { Clothesline } from "@/components/Clothesline";
+import { CopyLiveStatus } from "@/components/CopyLiveStatus";
 import { Icons } from "@/components/icons";
 
 type SetupSourceCardProps = {
@@ -109,9 +110,13 @@ export function SetupSourceCard({
             >
               Agent prompt
             </Text>
+            <CopyLiveStatus
+              status={copied ? "copied" : copyFailed ? "failed" : "idle"}
+            />
             <IconButton
               variant="ghost"
               size="sm"
+              className="hit-target-sm"
               label={`Copy prompt for ${label}`}
               tooltip={
                 copied ? "Copied" : copyFailed ? "Copy failed" : "Copy prompt"

@@ -21,6 +21,7 @@ type ClotheslineProps = {
   className?: string;
   style?: CSSProperties;
   as?: ElementType;
+  tabIndex?: number;
   "aria-labelledby"?: string;
   "aria-label"?: string;
 };
@@ -37,6 +38,7 @@ export function Clothesline({
   className,
   style,
   as = "div",
+  tabIndex,
   "aria-labelledby": ariaLabelledBy,
   "aria-label": ariaLabel,
 }: ClotheslineProps) {
@@ -102,6 +104,7 @@ export function Clothesline({
       width="100%"
       className={["clothesline", className].filter(Boolean).join(" ")}
       style={style}
+      tabIndex={tabIndex ?? (id ? -1 : undefined)}
       aria-labelledby={ariaLabelledBy}
       aria-label={ariaLabel}
     >

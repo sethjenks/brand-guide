@@ -106,6 +106,13 @@
   font: inherit;
   text-align: start;
   cursor: pointer;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.motion-interaction-hit:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
 }
 
 .motion-accordion-item,

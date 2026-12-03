@@ -74,6 +74,8 @@ export function ScaleStack({
                 alt={step.alt ?? alt}
                 width={step.width}
                 className="scale-stack-media"
+                loading="lazy"
+                decoding="async"
               />
             ) : (
               <VStack

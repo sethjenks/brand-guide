@@ -2,9 +2,10 @@
 .hero-name-setup {
   max-width: 66%;
   font-size: var(--font-size-h0);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   letter-spacing: -0.055em;
   line-height: 0.9;
+  text-wrap: balance;
 }
 
 @media (max-width: 768px) {
@@ -28,6 +29,7 @@
   line-height: 0.98;
   max-width: 10ch;
   margin-bottom: var(--space-4);
+  text-wrap: balance;
 }
 
 .hero-tagline {
@@ -46,4 +48,6 @@
   margin-top: var(--space-5);
   width: 3rem;
   height: 0.35rem;
+  pointer-events: none;
+  user-select: none;
 }

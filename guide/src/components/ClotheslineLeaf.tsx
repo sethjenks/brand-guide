@@ -67,6 +67,7 @@ export function ClotheslineLeaf({
       className={hasBelow ? undefined : className}
       style={hasBelow ? undefined : sectionLeafStyle}
       aria-labelledby={hasBelow ? undefined : `${id}-title`}
+      tabIndex={hasBelow ? undefined : -1}
       action={action}
       title={
         <SectionTitleWithStatus
@@ -90,6 +91,7 @@ export function ClotheslineLeaf({
       gap={gap}
       className={className}
       style={sectionLeafStyle}
+      tabIndex={-1}
       aria-labelledby={`${id}-title`}
     >
       {clothesline}

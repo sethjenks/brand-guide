@@ -15,9 +15,9 @@
 .archetype-wheel .aw-band {
   stroke: var(--color-background-surface);
   stroke-width: 1.35;
-  transition:
-    fill 0.2s ease,
-    opacity 0.2s ease;
+  transition-property: fill, opacity;
+  transition-duration: var(--interaction-duration);
+  transition-timing-function: var(--interaction-easing);
 }
 
 .archetype-wheel .aw-outer {
@@ -68,13 +68,14 @@
 
 .archetype-wheel .aw-text {
   font-family: var(--font-family-body);
-  font-weight: 650;
+  font-weight: var(--font-weight-semibold);
   letter-spacing: 0.06em;
   fill: var(--color-text-secondary);
-  transition:
-    fill 0.2s ease,
-    opacity 0.2s ease;
+  transition-property: fill, opacity;
+  transition-duration: var(--interaction-duration);
+  transition-timing-function: var(--interaction-easing);
   pointer-events: none;
+  user-select: none;
 }
 
 .archetype-wheel .aw-text-outer {
@@ -89,7 +90,7 @@
 
 .archetype-wheel .aw-text-motive {
   font-size: 8.5px;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   letter-spacing: 0.1em;
 }
 
@@ -106,9 +107,3 @@
   opacity: 1;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .archetype-wheel .aw-band,
-  .archetype-wheel .aw-text {
-    transition: none;
-  }
-}

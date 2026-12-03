@@ -8,6 +8,7 @@ import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import { useMediaQuery } from "@astryxdesign/core/hooks";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { CopyLiveStatus } from "@/components/CopyLiveStatus";
 import { GUIDE_NARROW_QUERY } from "@/lib/guide-narrow";
 
 export type ColorTileItem = {
@@ -94,6 +95,7 @@ function ColorTileValue({
   label: string;
 }) {
   const [copied, setCopied] = useState(false);
+  const [failed, setFailed] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -105,30 +107,37 @@ function ColorTileValue({
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(value);
+      setFailed(false);
+      setCopied(true);
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      timeoutRef.current = setTimeout(() => setCopied(false), 1400);
     } catch {
-      return;
+      setCopied(false);
+      setFailed(true);
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      timeoutRef.current = setTimeout(() => setFailed(false), 1400);
     }
-    setCopied(true);
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    timeoutRef.current = setTimeout(() => setCopied(false), 1400);
   }
 
   return (
-    <Button
-      type="button"
-      variant="ghost"
-      size="sm"
-      label={`Copy ${label} ${value}`}
-      tooltip={copied ? "Copied" : `Copy ${label}`}
-      className={`color-tile-value${copied ? " is-copied" : ""}`}
-      onClick={() => {
-        void handleCopy();
-      }}
-    >
-      <Text type="supporting" color="primary" display="block">
-        {value}
-      </Text>
-    </Button>
+    <>
+      <CopyLiveStatus status={copied ? "copied" : failed ? "failed" : "idle"} />
+      <Button
+        type="button"
+        variant="ghost"
+        size="sm"
+        label={`Copy ${label} ${value}`}
+        tooltip={copied ? "Copied" : `Copy ${label}`}
+        className={`color-tile-value${copied ? " is-copied" : ""}`}
+        onClick={() => {
+          void handleCopy();
+        }}
+      >
+        <Text type="supporting" color="primary" display="block">
+          {value}
+        </Text>
+      </Button>
+    </>
   );
 }
 

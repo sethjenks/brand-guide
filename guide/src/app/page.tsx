@@ -617,7 +617,15 @@ function logoWordmark(brandName: string) {
 function logoSpecimen(brandName: string): ReactNode {
   const src = logoAssetSrc();
   if (src) {
-    return <img src={src} alt={brandName} className="logo-stage-wordmark" />;
+    return (
+      <img
+        src={src}
+        alt={brandName}
+        className="logo-stage-wordmark"
+        loading="lazy"
+        decoding="async"
+      />
+    );
   }
   return logoWordmark(brandName);
 }
@@ -1683,6 +1691,8 @@ export default function Home() {
                     src={supportingLogoSrc}
                     alt={`${brand.name} supporting logo`}
                     className="logo-stage-wordmark"
+                    loading="lazy"
+                    decoding="async"
                   />
                 ) : (
                   logoSpecimen(brand.name)
@@ -1711,6 +1721,8 @@ export default function Home() {
                       src={supportingLogoSrc}
                       alt={`${brand.name} supporting logo`}
                       className="logo-stage-wordmark"
+                      loading="lazy"
+                      decoding="async"
                     />
                   ) : (
                     logoSpecimen(brand.name)
@@ -1726,6 +1738,8 @@ export default function Home() {
                     src={socialMarkSrc!}
                     alt={`${brand.name} social icon`}
                     className="logo-stage-wordmark"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </LogoUseItem>
               ) : null}

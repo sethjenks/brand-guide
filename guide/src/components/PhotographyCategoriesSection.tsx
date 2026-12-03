@@ -66,15 +66,17 @@ export function PhotographyCategoriesSection({
           >
             <VStack gap={2} width="100%">
               <AssetStage
-                aria-label={item.alt ?? item.label}
+                aria-hidden={true}
                 minHeight={isNarrow ? 180 : 280}
                 className="photo-category-tile-stage"
               >
                 {item.src ? (
                   <img
                     src={item.src}
-                    alt={item.alt ?? item.label}
+                    alt=""
                     className="photo-category-tile-media"
+                    loading="lazy"
+                    decoding="async"
                   />
                 ) : null}
               </AssetStage>

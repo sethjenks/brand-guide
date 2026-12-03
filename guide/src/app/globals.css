@@ -4,11 +4,30 @@
 @import "../styles/brand.overrides.css";
 
 :root {
+  color-scheme: light;
   /* Main-body section rhythm (1.5× base spacing scale) */
   --section-gap: calc(var(--space-6) * 1.5);
   --section-gap-sm: calc(var(--space-2) * 1.5);
   /* Chapter-header bleed; GuideColumn overrides per breakpoint */
   --guide-pad-inline: var(--space-6);
+  /* Chrome-only type/interaction tokens (not the brand compile scale) */
+  --font-weight-bold: 700;
+  --hairline: 1px;
+  --focus-ring-color: var(--color-text-primary);
+  --interaction-duration: 150ms;
+  --interaction-easing: ease-out;
+  --press-scale: 0.96;
+  --z-chip: 1;
+  --z-dropdown: 100;
+  --z-modal: 200;
+  --z-tooltip: 300;
+  --z-toast: 400;
+}
+
+@media (min-resolution: 2dppx) {
+  :root {
+    --hairline: 0.5px;
+  }
 }
 
 /* Readable copy: keep line length ≈ 65–75 characters */
@@ -23,8 +42,18 @@
 }
 
 html {
-  scroll-behavior: smooth;
   font-family: var(--font-family-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  font-synthesis: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -35,6 +64,15 @@ body {
   line-height: var(--line-height-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: color-mix(
+    in srgb,
+    var(--color-text-primary) 14%,
+    var(--color-background-body)
+  );
+  color: var(--color-text-primary);
 }
 
 button,
@@ -66,9 +104,49 @@ a {
   text-decoration: none;
 }
 
-a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+}
+
+a,
+button {
+  transition-property: color, background-color, box-shadow, opacity, transform;
+  transition-duration: var(--interaction-duration);
+  transition-timing-function: var(--interaction-easing);
+}
+
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 /* —— Content regions (shell chrome now owned by Astryx AppShell/SideNav) —— */
@@ -85,6 +163,7 @@ a:hover {
   border: 0;
 }
 
+header[id],
 section[id] {
   scroll-margin-top: calc(
     var(--spacing-12, 3rem) + var(--spacing-4, 1rem)
@@ -104,6 +183,16 @@ section[id] {
   margin-top: var(--space-2);
   max-height: 9rem;
   overflow: auto;
+}
+
+.setup-source-prompt-text::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.setup-source-prompt-text::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-text-primary) 20%, transparent);
+  border-radius: 4px;
 }
 
 .copy-snippet-text {
@@ -150,7 +239,7 @@ section[id] {
 .questionnaire-response-line {
   min-height: 1.25rem;
   width: 100%;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: var(--hairline) solid var(--color-border);
   opacity: 0.85;
 }
 
@@ -219,6 +308,8 @@ section[id] {
   box-sizing: border-box;
   color: var(--color-text-secondary);
   background: currentColor;
+  pointer-events: none;
+  user-select: none;
 }
 
 .section-status-shape-md {
@@ -276,6 +367,7 @@ section[id] {
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-secondary);
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .clothesline {
@@ -349,8 +441,9 @@ section[id] {
   min-height: var(--space-6);
   box-sizing: border-box;
   padding: var(--space-4);
-  border: 1px dashed var(--color-border);
+  border: var(--hairline) dashed var(--color-border);
   background: var(--color-background-muted);
+  user-select: none;
 }
 
 .empty-media-label {
@@ -417,7 +510,7 @@ section[id] {
   font-size: calc(var(--scale-stack-width) * 0.42);
   line-height: 1;
   letter-spacing: -0.04em;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
 }
 
 .scale-stack-fallback .logo-stage-wordmark,
@@ -582,9 +675,10 @@ section[id] {
     3vw,
     var(--font-size-4xl)
   );
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   letter-spacing: -0.04em;
   line-height: 1.1;
+  text-wrap: balance;
 }
 
 .guardrails-list {
@@ -602,6 +696,7 @@ section[id] {
   max-width: 28ch;
   letter-spacing: -0.035em;
   line-height: 1.15;
+  text-wrap: balance;
 }
 
 .headline-line {
@@ -609,6 +704,7 @@ section[id] {
   letter-spacing: -0.035em;
   line-height: 1.15;
   margin: 0;
+  text-wrap: balance;
 }
 
 .cta-example {
@@ -631,6 +727,14 @@ section[id] {
   border-radius: 0;
   width: 100%;
   box-sizing: border-box;
+  min-height: 2.75rem;
+}
+
+.astryx-side-nav-item > a {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-height: 2.75rem;
 }
 
 /* Drop scroll-area horizontal inset so item backgrounds reach the rail */
@@ -664,6 +768,10 @@ section[id] {
   background: var(--color-background-card);
 }
 
+.astryx-app-shell-sidenav {
+  padding-left: env(safe-area-inset-left);
+}
+
 /*
  * Motion owns the rail width (collapse spring + resize). Force SideNav to
  * fill the wrapper so Astryx collapsed/resizable widths don't fight it.
@@ -690,6 +798,8 @@ section[id] {
   text-transform: uppercase;
   vertical-align: 0.12em;
   white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
 }
 
 .agent-label.is-block {
@@ -793,8 +903,14 @@ section[id] {
   text-decoration: none;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .photo-category-tile:hover {
+    text-decoration: none;
+  }
+}
+
 .photo-category-tile:focus-visible {
-  outline: 2px solid var(--color-focus, var(--color-text-primary));
+  outline: 2px solid var(--focus-ring-color);
   outline-offset: 4px;
 }
 
@@ -881,8 +997,10 @@ section[id] {
   position: absolute;
   top: var(--space-3);
   left: var(--space-3);
-  z-index: 1;
+  z-index: var(--z-chip);
   padding: var(--space-1) var(--space-2);
+  pointer-events: none;
+  user-select: none;
 }
 
 .color-contrast-chip-label,
@@ -937,17 +1055,18 @@ section[id] {
   display: block;
   width: auto;
   min-width: 0;
-  min-height: 0;
+  min-height: 2.75rem;
   height: auto;
   max-width: 100%;
   margin: 0;
-  padding: 0;
+  padding: 0.2rem 0;
   border: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
   color: inherit;
   font: inherit;
+  font-variant-numeric: tabular-nums;
   line-height: 1.25;
   text-align: left;
   cursor: pointer;
@@ -957,17 +1076,24 @@ section[id] {
   color: inherit;
 }
 
-.color-tile-value.astryx-button:hover,
 .color-tile-value.astryx-button:focus-visible,
-.color-tile-value:hover,
 .color-tile-value:focus-visible {
   background: transparent;
   box-shadow: none;
   opacity: 0.72;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .color-tile-value.astryx-button:hover,
+  .color-tile-value:hover {
+    background: transparent;
+    box-shadow: none;
+    opacity: 0.72;
+  }
+}
+
 .color-tile-value:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--focus-ring-color);
   outline-offset: 2px;
 }
 
@@ -976,18 +1102,27 @@ section[id] {
 }
 
 .copy-value {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
+  min-height: 2.75rem;
   margin: 0;
-  padding: 0.1rem 0.2rem 0.1rem 0;
+  padding: 0.25rem 0.35rem 0.25rem 0;
   border: 0;
   border-radius: 0;
   background: transparent;
   color: var(--color-text-secondary);
   font: inherit;
+  font-variant-numeric: tabular-nums;
   line-height: 1.2;
   cursor: pointer;
+}
+
+.copy-value::before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.35rem;
 }
 
 .copy-value code {
@@ -997,23 +1132,34 @@ section[id] {
 
 .copy-value-icon {
   display: inline-flex;
+  flex-shrink: 0;
   opacity: 0.45;
-  transition: opacity 120ms ease;
+  transition-property: opacity;
+  transition-duration: var(--interaction-duration);
+  transition-timing-function: var(--interaction-easing);
 }
 
-.copy-value:hover,
 .copy-value:focus-visible {
   color: var(--color-text-primary);
 }
 
-.copy-value:hover .copy-value-icon,
 .copy-value:focus-visible .copy-value-icon,
 .copy-value.is-copied .copy-value-icon {
   opacity: 0.85;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .copy-value:hover {
+    color: var(--color-text-primary);
+  }
+
+  .copy-value:hover .copy-value-icon {
+    opacity: 0.85;
+  }
+}
+
 .copy-value:focus-visible {
-  outline: 1px solid var(--color-border);
+  outline: 2px solid var(--focus-ring-color);
   outline-offset: 2px;
 }
 
@@ -1031,6 +1177,7 @@ section[id] {
 .footer {
   margin-top: var(--space-5);
   padding: var(--space-4);
+  padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
   background: var(--color-background-card);
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
@@ -1040,8 +1187,77 @@ section[id] {
   justify-content: space-between;
 }
 
+.guide-text-hit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.hit-target-sm {
+  position: relative;
+}
+
+.hit-target-sm::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+}
+
+/* Astryx skip uses StyleX :not(#\#) specificity; match it on focus so it is visible. */
+a[href="#astryx-app-shell-main"]:focus:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#),
+a[href="#astryx-app-shell-main"]:focus-visible:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) {
+  clip: auto !important;
+  clip-path: unset !important;
+  width: max-content !important;
+  height: auto !important;
+  min-width: 2.75rem !important;
+  min-height: 2.75rem !important;
+  overflow: visible !important;
+  padding: var(--space-3) var(--space-4) !important;
+  background: var(--color-background-surface) !important;
+  color: var(--color-text-primary) !important;
+  white-space: nowrap !important;
+  position: fixed !important;
+  top: var(--space-3) !important;
+  left: var(--space-3) !important;
+  outline: 2px solid var(--focus-ring-color) !important;
+  outline-offset: 2px !important;
+  z-index: 10000 !important;
+}
+
+.astryx-icon-button:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#),
+button[aria-label="Open navigation"]:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#),
+button[aria-label="Close navigation"]:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) {
+  min-width: 2.75rem !important;
+  min-height: 2.75rem !important;
+}
+
+/* Split-action chapter chevrons are 24px inside a 44px row. */
+.astryx-side-nav button[aria-expanded] {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  flex-shrink: 0;
+}
+
+.copy-value:active:not(:disabled),
+.color-tile-value:active:not(:disabled),
+.hit-target-sm:active:not(:disabled) {
+  transform: scale(var(--press-scale));
+}
+
+.create-empty-title {
+  text-wrap: balance;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  a,
+  button {
+    transition-property: color, background-color, box-shadow, opacity;
+  }
+
+  .copy-value:active:not(:disabled),
+  .color-tile-value:active:not(:disabled),
+  .hit-target-sm:active:not(:disabled) {
+    transform: none;
   }
 }

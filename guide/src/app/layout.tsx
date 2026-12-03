@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import { AstryxProviders } from "@/components/AstryxProviders";
 import { loadBrand } from "@/lib/load-brand";
+import { siteUrl } from "@/lib/site-url";
 import "@astryxdesign/core/reset.css";
 import "@astryxdesign/core/astryx.css";
 import "@/themes/brand.theme.css";
@@ -22,13 +23,29 @@ const geistSans = Geist({
   variable: "--font-geist-sans",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+  colorScheme: "light",
+  themeColor: "#dcdcdc",
+};
+
 export function generateMetadata(): Metadata {
   const brand = loadBrand();
+  const title = `${brand.name} — Brand Guide`;
+  const description =
+    brand.setup.support || `${brand.name}. ${brand.tagline}`;
   return {
-    title: `${brand.name} — Brand Guide`,
-    description:
-      brand.setup.support ||
-      `${brand.name}. ${brand.tagline}`,
+    metadataBase: siteUrl(),
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "website",
+    },
     alternates: {
       types: {
         "text/plain": "/brand",

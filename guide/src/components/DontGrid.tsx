@@ -70,6 +70,8 @@ export function DontGrid({
                 src={item.src}
                 alt={item.alt ?? item.caption}
                 className="dont-grid-media"
+                loading="lazy"
+                decoding="async"
               />
             ) : (
               <HStack
