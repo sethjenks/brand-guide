@@ -3,6 +3,7 @@ import { HStack } from "@astryxdesign/core/HStack";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import type { CSSProperties, ReactNode } from "react";
+import { cookies } from "next/headers";
 import fs from "node:fs";
 import path from "node:path";
 import { AgentLabel } from "@/components/AgentLabel";
@@ -37,6 +38,7 @@ import { GuideHero } from "@/components/GuideHero";
 import { GuardrailsSection } from "@/components/GuardrailsSection";
 import { HeadlinesSection } from "@/components/HeadlinesSection";
 import { AssetStage } from "@/components/AssetStage";
+import { BrandImage } from "@/components/BrandImage";
 import { DontGrid, type DontGridItem } from "@/components/DontGrid";
 import { EmptyMedia } from "@/components/EmptyMedia";
 import { ImageGrid, type ImageGridItem } from "@/components/ImageGrid";
@@ -76,6 +78,11 @@ import {
 import { VoiceSpectrumSection } from "@/components/VoiceSpectrumSection";
 import { applicationChannelToLeafId } from "@/lib/application-channels";
 import { loadBrand, type ColorSwatch } from "@/lib/load-brand";
+import {
+  readSidebarPrefs,
+  SIDEBAR_COLLAPSED_COOKIE,
+  SIDEBAR_WIDTH_COOKIE,
+} from "@/lib/sidebar-prefs";
 import type { SetupIntakeSource } from "@/lib/brand-types";
 import { assessBrandCompleteness } from "@/lib/brand-completeness";
 import { sectionLeafStyle } from "@/lib/section-leaf";
@@ -618,12 +625,13 @@ function logoSpecimen(brandName: string): ReactNode {
   const src = logoAssetSrc();
   if (src) {
     return (
-      <img
+      <BrandImage
         src={src}
         alt={brandName}
+        width={640}
+        height={240}
+        sizes="(max-width: 768px) 80vw, 16rem"
         className="logo-stage-wordmark"
-        loading="lazy"
-        decoding="async"
       />
     );
   }
@@ -940,8 +948,13 @@ function ApplicationSection({
   );
 }
 
-export default function Home() {
+export default async function Home() {
   const brand = loadBrand();
+  const cookieStore = await cookies();
+  const sidebarPrefs = readSidebarPrefs(
+    cookieStore.get(SIDEBAR_COLLAPSED_COOKIE)?.value,
+    cookieStore.get(SIDEBAR_WIDTH_COOKIE)?.value,
+  );
   const faces = brand.visual.typography.faces;
   const displayName = shortFaceName(faces.display);
   const primaryName =
@@ -1079,6 +1092,9 @@ export default function Home() {
       sectionStatusById={sectionStatusById}
       chapterStatus={chapterStatus}
       quietLeafStatus={brand.setup.status === "starter"}
+      initialCollapsed={sidebarPrefs.collapsed}
+      initialNavWidth={sidebarPrefs.navWidth}
+      sidebarPrefsFromCookie={sidebarPrefs.fromCookie}
     >
       <GuideColumn data-setup={brand.setup.status}>
         <GuideHero setup={brand.setup.status === "starter"}>
@@ -1122,6 +1138,9 @@ export default function Home() {
                         ? "#utilities-branding-questionnaire"
                         : undefined
                     }
+                    featured={source.label
+                      .toLowerCase()
+                      .includes("questionnaire")}
                   />
                 ))}
               </Grid>
@@ -1635,7 +1654,7 @@ export default function Home() {
             context="Don’t crowd the logo. When placing other elements nearby, ensure minimum clear space for brand consistency. Describe how the clear space is calculated relative to a fixed element from the logo. See example below."
             status={sectionStatusById["logo-clearspace"]}
           >
-            {/* Prefer a diagram asset: <img src="/brand/logo-clearspace.svg" alt="…" /> */}
+            {/* Prefer a diagram asset at /brand/logo-clearspace.svg */}
             <AssetStage aria-label={`${brand.name} logo clearspace`}>
               <VStack
                 gap={4}
@@ -1687,12 +1706,13 @@ export default function Home() {
             >
               <AssetStage aria-label={`${brand.name} supporting logo`}>
                 {supportingLogoSrc ? (
-                  <img
+                  <BrandImage
                     src={supportingLogoSrc}
                     alt={`${brand.name} supporting logo`}
+                    width={640}
+                    height={240}
+                    sizes="(max-width: 768px) 80vw, 16rem"
                     className="logo-stage-wordmark"
-                    loading="lazy"
-                    decoding="async"
                   />
                 ) : (
                   logoSpecimen(brand.name)
@@ -1717,12 +1737,13 @@ export default function Home() {
                   detail="Pair with the wordmark when a secondary mark helps recognition"
                 >
                   {supportingLogoSrc ? (
-                    <img
+                    <BrandImage
                       src={supportingLogoSrc}
                       alt={`${brand.name} supporting logo`}
+                      width={640}
+                      height={240}
+                      sizes="(max-width: 768px) 80vw, 16rem"
                       className="logo-stage-wordmark"
-                      loading="lazy"
-                      decoding="async"
                     />
                   ) : (
                     logoSpecimen(brand.name)
@@ -1734,12 +1755,13 @@ export default function Home() {
                   title="Social icon"
                   detail="Use at small sizes where the full wordmark won’t fit"
                 >
-                  <img
+                  <BrandImage
                     src={socialMarkSrc!}
                     alt={`${brand.name} social icon`}
+                    width={256}
+                    height={256}
+                    sizes="8rem"
                     className="logo-stage-wordmark"
-                    loading="lazy"
-                    decoding="async"
                   />
                 </LogoUseItem>
               ) : null}

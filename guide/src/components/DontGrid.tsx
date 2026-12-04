@@ -3,6 +3,7 @@ import { HStack } from "@astryxdesign/core/HStack";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import type { ReactNode } from "react";
+import { BrandImage } from "@/components/BrandImage";
 import { EmptyMedia } from "@/components/EmptyMedia";
 import { StruckStage } from "@/components/StruckStage";
 
@@ -66,12 +67,11 @@ export function DontGrid({
             style={{ background: "var(--color-background-card)" }}
           >
             {item.src ? (
-              <img
+              <BrandImage
                 src={item.src}
                 alt={item.alt ?? item.caption}
                 className="dont-grid-media"
-                loading="lazy"
-                decoding="async"
+                sizes="(max-width: 768px) 100vw, 25vw"
               />
             ) : (
               <HStack

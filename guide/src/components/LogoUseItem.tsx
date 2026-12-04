@@ -2,6 +2,7 @@ import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import type { ReactNode } from "react";
 import { AssetStage } from "@/components/AssetStage";
+import { BrandImage } from "@/components/BrandImage";
 import { ClotheslineRow } from "@/components/ClotheslineRow";
 
 type LogoUseItemProps = {
@@ -65,12 +66,13 @@ export function LogoUseItem({
           className="logo-use-item-stage"
         >
           {src ? (
-            <img
+            <BrandImage
               src={src}
               alt={alt || title}
+              width={640}
+              height={240}
+              sizes="(max-width: 768px) 80vw, 16rem"
               className="logo-use-item-media"
-              loading="lazy"
-              decoding="async"
             />
           ) : (
             children

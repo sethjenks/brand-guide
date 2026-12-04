@@ -16,6 +16,8 @@ type SetupSourceCardProps = {
   prompt: string;
   /** Optional in-guide hash link (e.g. Branding Questionnaire). */
   href?: string;
+  /** Primary intake path. Other sources stay visually quieter. */
+  featured?: boolean;
 };
 
 /**
@@ -26,6 +28,7 @@ export function SetupSourceCard({
   detail,
   prompt,
   href,
+  featured = false,
 }: SetupSourceCardProps) {
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
@@ -51,24 +54,31 @@ export function SetupSourceCard({
     }
   }
 
-  const titleNode = href ? (
+  const titleNode = (
     <Text
       type="label"
       weight="semibold"
-      color="primary"
+      color={featured ? "primary" : "secondary"}
       display="block"
       className="clothesline-title"
     >
-      <a href={href} className="setup-source-title-link">
-        {label}
-      </a>
+      {featured ? <span className="setup-source-kicker">Start here</span> : null}
+      {href ? (
+        <a href={href} className="setup-source-title-link">
+          {label}
+        </a>
+      ) : (
+        label
+      )}
     </Text>
-  ) : (
-    label
   );
 
   return (
-    <Clothesline as="article" className="setup-source" title={titleNode}>
+    <Clothesline
+      as="article"
+      className={featured ? "setup-source is-recommended" : "setup-source"}
+      title={titleNode}
+    >
       <VStack gap={3} width="100%" align="start">
         <Text
           color="secondary"

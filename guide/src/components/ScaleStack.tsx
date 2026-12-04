@@ -1,6 +1,7 @@
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import type { CSSProperties, ReactNode } from "react";
+import { BrandImage } from "@/components/BrandImage";
 
 export type ScaleStackStep = {
   id: string;
@@ -69,13 +70,13 @@ export function ScaleStack({
             style={style}
           >
             {imageSrc ? (
-              <img
+              <BrandImage
                 src={imageSrc}
                 alt={step.alt ?? alt}
                 width={step.width}
+                height={step.width}
+                sizes={`${step.width}px`}
                 className="scale-stack-media"
-                loading="lazy"
-                decoding="async"
               />
             ) : (
               <VStack

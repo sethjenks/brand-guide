@@ -1,6 +1,7 @@
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
+import Link from "next/link";
 import { Clothesline } from "@/components/Clothesline";
 import { sectionLeafStyle } from "@/lib/section-leaf";
 
@@ -19,6 +20,7 @@ export function CreateWorkspace({ brandName }: CreateWorkspaceProps) {
       id="studio-overview"
       title="Overview"
       tabIndex={-1}
+      showDivider={false}
       style={sectionLeafStyle}
     >
       <VStack gap={3} width="100%" align="start">
@@ -35,6 +37,9 @@ export function CreateWorkspace({ brandName }: CreateWorkspaceProps) {
           Create will make social, ads, decks, and more from {brandName}.
           Tools land here next.
         </Text>
+        <Link href="/" className="guide-text-hit">
+          Back to the guide
+        </Link>
       </VStack>
     </Clothesline>
   );

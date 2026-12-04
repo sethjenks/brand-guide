@@ -10,6 +10,17 @@
 
 ## Session Record
 
+### 2026-12-03 — Critique follow-up (CRITIQUE-001)
+
+- **Goal:** Fix the inspired-critique findings: shell chrome, Create/setup, motion specimens, images and share cards. TOKEN-001 stayed parked.
+- **Completed:** Trailing mobile hamburger; hash scroll-margin matches the mobile bar and chapter headers pull through their padding; sidebar prefs SSR from cookies; starter chapter counts hidden; skip z-index on the scale; press scale 0.97. Create wordmark goes to `/`, empty state has one action and no hairline. Copy status is visible and width-reserved. Questionnaire card is the featured setup door. Reveal/accordion use grid rows at 250ms; carousel is 250ms; tabs do not swap weight; the modal specimen speaks as a panel. Hero tagline uses `--font-size-xl`. `BrandImage` replaces raw imgs. Generated icon and OG image. Coarse-pointer hover reset for Astryx nav/icon buttons.
+- **Verification run:** `npx tsc --noEmit` (pass); `npm run lint --prefix guide` (0 errors, 0 warnings). Browser: desktop rail (1024px panel) and 390px. `#color` field top equals the 48px bar. Hamburger 8px from the trailing edge. Create hrefs `/` and “Back to the guide”. `/opengraph-image` and `/icon` are `image/png`.
+- **Verification tier:** Shell/guide UI — desktop panel and 390px emulation. Not a physical phone.
+- **Evidence recorded:** `feature_list.json` CRITIQUE-001 passing.
+- **Commits:** none (not requested).
+- **Known risks:** Astryx still renders a zero-size “Close navigation” while the drawer is shut, and the toggle label stays “Open navigation”. The hover overlay was not confirmed against StyleX on hardware. Sample Brand’s Animation chapter is off, so the specimen changes were not on screen.
+- **Next best action:** TOKEN-001 — replace the 16 literals that already match existing tokens.
+
 ### 2026-12-02 — Touch and accessibility (inspired-touch-and-accessibility)
 
 - **Goal:** Keyboard, touch, and AT baseline on Define `/`, Create `/create`, and 404 — hover never required, 44px hits, hidden UI out of the tab order.

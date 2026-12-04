@@ -37,6 +37,13 @@ import {
 import { flattenNavSectionIds, type GuideMode } from "@/lib/nav";
 import type { NavGroup, NavItem } from "@/lib/brand-types";
 import { GUIDE_NARROW_QUERY } from "@/lib/guide-narrow";
+import {
+  clampNavWidth,
+  DEFAULT_NAV_WIDTH,
+  SIDEBAR_COLLAPSED_COOKIE,
+  SIDEBAR_WIDTH_COOKIE,
+  writeSidebarCookie,
+} from "@/lib/sidebar-prefs";
 import type {
   ChapterStatusAggregate,
   SectionStatus,
@@ -60,6 +67,11 @@ type AppShellProps = {
    * leaf shapes stay off so the TOC reads as a brand book, not a checklist.
    */
   quietLeafStatus?: boolean;
+  /** SSR sidebar state from the preference cookie. */
+  initialCollapsed?: boolean;
+  initialNavWidth?: number;
+  /** When false, migrate a legacy localStorage value once, then persist the cookie. */
+  sidebarPrefsFromCookie?: boolean;
 };
 
 function NavStatusEnd({
@@ -107,12 +119,9 @@ function itemNeedsWorkStatus(
   };
 }
 
-const STORAGE_KEY = "brand-guide-sidebar-collapsed";
-const WIDTH_STORAGE_KEY = "brand-guide-sidenav-width";
 /** Hero / setup at the top of the guide (`GuideHero` id). */
 const TOP_SECTION_ID = "top";
 const SCROLL_OFFSET_PX = 96;
-const DEFAULT_NAV_WIDTH = 248;
 /** Matches Astryx `--spacing-12` collapsed rail. */
 const COLLAPSED_NAV_WIDTH = 48;
 
@@ -164,6 +173,9 @@ export function AppShell({
   sectionStatusById,
   chapterStatus,
   quietLeafStatus = false,
+  initialCollapsed = false,
+  initialNavWidth = DEFAULT_NAV_WIDTH,
+  sidebarPrefsFromCookie = false,
 }: AppShellProps) {
   const isDefine = mode === "define";
   const sectionIds = useMemo(
@@ -188,9 +200,9 @@ export function AppShell({
   const [activeId, setActiveId] = useState<string>(
     isDefine ? TOP_SECTION_ID : (groups[0]?.items[0]?.id ?? groups[0]?.id ?? ""),
   );
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(initialCollapsed);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [navWidth, setNavWidth] = useState(DEFAULT_NAV_WIDTH);
+  const [navWidth, setNavWidth] = useState(initialNavWidth);
   /** Spring only on collapse toggle; resize stays 1:1 with the drag. */
   const [railTransition, setRailTransition] = useState<Transition>({
     duration: 0,
@@ -198,8 +210,8 @@ export function AppShell({
   const [openGroupIds, setOpenGroupIds] = useState<ReadonlySet<string>>(
     () => new Set(groups[0] ? [groups[0].id] : []),
   );
-  /** False until localStorage prefs are applied post-mount (avoids SSR mismatch). */
-  const [prefsReady, setPrefsReady] = useState(false);
+  /** False until a missing cookie is reconciled with legacy localStorage. */
+  const [prefsReady, setPrefsReady] = useState(sidebarPrefsFromCookie);
 
   const onCollapsedChange = useCallback(
     (next: boolean) => {
@@ -209,32 +221,33 @@ export function AppShell({
     [reduceMotion],
   );
 
-  // Restore prefs after mount so SSR HTML matches the first client render.
+  // Cookie is the SSR source. One mount migrates a pre-cookie localStorage value.
   // Do not use SideNav autoSaveId — it can rehydrate a collapsed width of 0.
   useEffect(() => {
-    const savedCollapsed = window.localStorage.getItem(STORAGE_KEY);
-    const savedWidth = Number(
-      window.localStorage.getItem(WIDTH_STORAGE_KEY),
+    if (prefsReady) return;
+    const savedCollapsed = window.localStorage.getItem(SIDEBAR_COLLAPSED_COOKIE);
+    const savedWidth = clampNavWidth(
+      Number(window.localStorage.getItem(SIDEBAR_WIDTH_COOKIE)),
     );
-    if (savedCollapsed === "1") setCollapsed(true);
-    if (
-      Number.isFinite(savedWidth) &&
-      savedWidth >= 200 &&
-      savedWidth <= 360
-    ) {
-      setNavWidth(savedWidth);
+    if (savedCollapsed === "0" || savedCollapsed === "1") {
+      setCollapsed(savedCollapsed === "1");
     }
+    if (savedWidth != null) setNavWidth(savedWidth);
     setPrefsReady(true);
-  }, []);
+  }, [prefsReady]);
 
   useEffect(() => {
     if (!prefsReady) return;
-    window.localStorage.setItem(STORAGE_KEY, collapsed ? "1" : "0");
+    const value = collapsed ? "1" : "0";
+    window.localStorage.setItem(SIDEBAR_COLLAPSED_COOKIE, value);
+    writeSidebarCookie(SIDEBAR_COLLAPSED_COOKIE, value);
   }, [collapsed, prefsReady]);
 
   useEffect(() => {
     if (!prefsReady) return;
-    window.localStorage.setItem(WIDTH_STORAGE_KEY, String(navWidth));
+    const value = String(navWidth);
+    window.localStorage.setItem(SIDEBAR_WIDTH_COOKIE, value);
+    writeSidebarCookie(SIDEBAR_WIDTH_COOKIE, value);
   }, [navWidth, prefsReady]);
 
   // Keep the chapter accordion open for the active hash / scroll target.
@@ -318,8 +331,9 @@ export function AppShell({
     : NAV_CONTENT.spring;
   const railCollapsed = !isNarrow && collapsed;
 
-  const headingHref = isDefine ? "#top" : "/create";
+  const headingHref = isDefine ? "#top" : "/";
   const subheading = isDefine ? "Brand Guide" : "Create";
+  const subheadingHref = isDefine ? "#top" : "/create";
   const statusById = isDefine ? sectionStatusById : undefined;
 
   const sideNavContent = (
@@ -377,7 +391,7 @@ export function AppShell({
                     heading={brandName}
                     headingHref={headingHref}
                     subheading={subheading}
-                    subheadingHref={headingHref}
+                    subheadingHref={subheadingHref}
                   />
               </motion.div>
             ) : null}
@@ -420,7 +434,11 @@ export function AppShell({
                   isDefine ? (
                     <NavStatusEnd
                       status={chapterAgg?.worst}
-                      count={chapterAgg?.needsWorkCount}
+                      count={
+                        quietLeafStatus
+                          ? undefined
+                          : chapterAgg?.needsWorkCount
+                      }
                     />
                   ) : undefined
                 }

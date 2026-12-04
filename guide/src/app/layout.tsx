@@ -45,6 +45,14 @@ export function generateMetadata(): Metadata {
       title,
       description,
       type: "website",
+      images: [
+        {
+          url: "/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
     },
     alternates: {
       types: {

@@ -1,5 +1,6 @@
 import { VStack } from "@astryxdesign/core/VStack";
 import { AssetStage } from "@/components/AssetStage";
+import { BrandImage } from "@/components/BrandImage";
 import { ClotheslineLeaf } from "@/components/ClotheslineLeaf";
 import { EmptyMedia } from "@/components/EmptyMedia";
 import { ImageGrid, type ImageGridItem } from "@/components/ImageGrid";
@@ -66,12 +67,11 @@ export function PhotographyCategorySection({
           className="photo-category-hero"
         >
           {heroSrc ? (
-            <img
+            <BrandImage
               src={heroSrc}
               alt={heroAlt ?? title}
               className="photo-category-hero-media"
-              loading="lazy"
-              decoding="async"
+              sizes="(max-width: 768px) 100vw, 70vw"
             />
           ) : (
             <EmptyMedia label="Add category hero" />

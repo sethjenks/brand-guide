@@ -2,19 +2,19 @@
 
 ## Verified Now
 
-- What is currently working: `./init.sh` still installs and runs compile:check, jsx-a11y lint, and Vitest. Define hash sections take keyboard focus. Closed mobile nav and collapsed chapter groups are `inert`. Nav chevrons, hamburger, and 404 back link are 44px hits. Skip unclips on real keyboard focus.
-- What verification actually ran: `npx tsc --noEmit`; `npm run lint --prefix guide` (0 errors, 10 existing image warnings); browser on `/` (hash focus, drawer inert, 44px hits), `/create`, `/does-not-exist`.
+- What is currently working: Critique follow-up is in. Mobile menu is trailing, `#color` lands on the inverted field, starter chapter rows have no numerals, Create wordmark returns to `/`, copy feedback reserves width, `/opengraph-image` and `/icon` are PNGs. Lint has no `no-img-element` warnings.
+- What verification actually ran: `npx tsc --noEmit`; `npm run lint --prefix guide` (0 errors, 0 warnings); browser at the desktop panel and 390px on `/`, `/#color`, `/create`; curl of the generated images.
 
 ## Changed This Session
 
-- Code or behavior added: touch/a11y pass on top of uncommitted prep-for-prod + polish — hash focus, `inert` on the closed mobile drawer and collapsed motion panels, 44px sidenav/hamburger hits, skip `:focus` override, archetype wheel `role="group"`.
-- Infrastructure or harness changes: none.
+- Code or behavior added: CRITIQUE-001 — cookie-backed sidebar prefs, chrome CSS, Create empty state, featured setup card, motion specimen timing, `BrandImage`, generated icon and OG image, coarse-pointer hover reset.
+- Infrastructure or harness changes: `feature_list.json` CRITIQUE-001 passing. Define and Create pages read cookies, so those routes are dynamic.
 
 ## Broken Or Unverified
 
-- Known defect: Astryx kit `:hover` is still ungated (do not fork). npm audit still reports 5 high advisories (Next 16 upgrade). Token reference coverage remains 19.6%.
-- Unverified path: VoiceOver, physical iPhone, skip link appearance under a real hardware Tab (CDP `focus()` does not apply `:focus`).
-- Risk for the next session: Do not add Storybook/Style Dictionary/app-bundler changes or npm packaging fields. Sidebar collapse still reads `localStorage` after mount.
+- Known defect: Astryx keeps a zero-size Close navigation control and does not rename the hamburger when the drawer is open. npm audit still reports 5 high advisories (Next 16 upgrade). Token reference coverage remains 19.6%.
+- Unverified path: VoiceOver, physical iPhone, whether the Astryx hover overlay beats StyleX specificity on a coarse pointer. Animation specimens are not in the current Sample Brand nav.
+- Risk for the next session: Do not add Storybook/Style Dictionary/app-bundler changes or npm packaging fields. Do not fork Astryx.
 
 ## Next Best Step
 

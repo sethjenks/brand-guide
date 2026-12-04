@@ -5,6 +5,7 @@ import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import { useMediaQuery } from "@astryxdesign/core/hooks";
 import { AssetStage } from "@/components/AssetStage";
+import { BrandImage } from "@/components/BrandImage";
 import { ClotheslineLeaf } from "@/components/ClotheslineLeaf";
 import { GUIDE_NARROW_QUERY } from "@/lib/guide-narrow";
 import type { SectionStatus } from "@/lib/section-status-ui";
@@ -71,12 +72,11 @@ export function PhotographyCategoriesSection({
                 className="photo-category-tile-stage"
               >
                 {item.src ? (
-                  <img
+                  <BrandImage
                     src={item.src}
                     alt=""
                     className="photo-category-tile-media"
-                    loading="lazy"
-                    decoding="async"
+                    sizes="(max-width: 768px) 100vw, 40vw"
                   />
                 ) : null}
               </AssetStage>

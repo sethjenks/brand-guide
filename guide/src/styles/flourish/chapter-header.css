@@ -5,6 +5,9 @@
   min-height: min(72svh, 40rem);
   width: calc(100% + 2 * var(--guide-pad-inline));
   margin-inline: calc(-1 * var(--guide-pad-inline));
+  /* Pull the inverted field through the chapter's padding so hash jumps
+     land on ink, not the padding slab. */
+  margin-top: calc(-1 * var(--section-gap));
   margin-bottom: var(--section-gap);
   padding: var(--space-6) var(--guide-pad-inline);
   box-sizing: border-box;

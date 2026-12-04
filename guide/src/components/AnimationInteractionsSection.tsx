@@ -93,7 +93,7 @@ function CarouselDemo({ playKey, reduceMotion }: MotionDemoContext) {
             initial={reduceMotion ? false : { x: 28, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{
-              duration: duration(reduceMotion, 0.4),
+              duration: duration(reduceMotion, 0.25),
               ease: [0.4, 0, 0.2, 1],
             }}
           >
@@ -154,18 +154,16 @@ function RevealDemo({ playKey, reduceMotion }: MotionDemoContext) {
       >
         <Text weight="semibold">{open ? "Hide" : "Show more"}</Text>
       </button>
-      <motion.div
-        initial={false}
-        animate={{
-          height: open ? "auto" : 0,
-          opacity: open ? 1 : 0,
-        }}
-        transition={{ duration: duration(reduceMotion, 0.35), ease: [0.4, 0, 0.2, 1] }}
-        style={{ overflow: "hidden", width: "100%" }}
+      <div
+        className={["motion-reveal", open ? "is-open" : "", reduceMotion ? "is-instant" : ""]
+          .filter(Boolean)
+          .join(" ")}
         {...(open ? {} : { inert: true })}
       >
-        <Text color="secondary">Extra detail stays in place.</Text>
-      </motion.div>
+        <div className="motion-reveal-inner">
+          <Text color="secondary">Extra detail stays in place.</Text>
+        </div>
+      </div>
     </VStack>
   );
 }
@@ -192,21 +190,20 @@ function AccordionDemo({ playKey, reduceMotion }: MotionDemoContext) {
             >
               <Text weight="semibold">{label}</Text>
             </button>
-            <motion.div
-              initial={false}
-              animate={{
-                height: expanded ? "auto" : 0,
-                opacity: expanded ? 1 : 0,
-              }}
-              transition={{
-                duration: duration(reduceMotion, 0.32),
-                ease: [0.4, 0, 0.2, 1],
-              }}
-              style={{ overflow: "hidden" }}
+            <div
+              className={[
+                "motion-reveal",
+                expanded ? "is-open" : "",
+                reduceMotion ? "is-instant" : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
               {...(expanded ? {} : { inert: true })}
             >
-              <Text color="secondary">{label} settles as the other closes.</Text>
-            </motion.div>
+              <div className="motion-reveal-inner">
+                <Text color="secondary">{label} settles as the other closes.</Text>
+              </div>
+            </div>
           </VStack>
         );
       })}
@@ -233,7 +230,7 @@ function TabsDemo({ playKey, reduceMotion }: MotionDemoContext) {
             aria-pressed={tab === index}
             onClick={() => setTab(index)}
           >
-            <Text weight={tab === index ? "semibold" : undefined}>{label}</Text>
+            <Text color={tab === index ? "primary" : "secondary"}>{label}</Text>
           </button>
         ))}
       </HStack>
@@ -270,7 +267,7 @@ function ModalDemo({ playKey, reduceMotion }: MotionDemoContext) {
         type="button"
         className="motion-interaction-hit"
         onClick={() => setOpen((value) => !value)}
-        aria-label={open ? "Dismiss modal" : "Open modal"}
+        aria-label={open ? "Hide panel" : "Show panel"}
       >
         <AnimatePresence initial={false}>
           {open ? (
@@ -285,11 +282,11 @@ function ModalDemo({ playKey, reduceMotion }: MotionDemoContext) {
               style={{ position: "relative", inset: "auto", width: "70%", minHeight: "3.5rem" }}
             >
               <HStack hAlign="center" vAlign="center" width="100%" height="100%">
-                <Text weight="semibold">Focus</Text>
+                <Text weight="semibold">Panel</Text>
               </HStack>
             </motion.div>
           ) : (
-            <Text color="secondary">Dismissed</Text>
+            <Text color="secondary">Hidden</Text>
           )}
         </AnimatePresence>
       </button>

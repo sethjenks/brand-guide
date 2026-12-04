@@ -16,12 +16,13 @@
   --focus-ring-color: var(--color-text-primary);
   --interaction-duration: 150ms;
   --interaction-easing: ease-out;
-  --press-scale: 0.96;
+  --press-scale: 0.97;
   --z-chip: 1;
   --z-dropdown: 100;
   --z-modal: 200;
   --z-tooltip: 300;
   --z-toast: 400;
+  --z-skip: 500;
 }
 
 @media (min-resolution: 2dppx) {
@@ -165,9 +166,18 @@ p {
 
 header[id],
 section[id] {
-  scroll-margin-top: calc(
-    var(--spacing-12, 3rem) + var(--spacing-4, 1rem)
-  );
+  /* Desktop rail sits beside the page, so a short offset is enough. */
+  scroll-margin-top: var(--spacing-4, 1rem);
+}
+
+@media (max-width: 768px) {
+  header[id],
+  section[id] {
+    /* Match the Astryx mobile bar (`--spacing-12`) plus the notch. */
+    scroll-margin-top: calc(
+      var(--spacing-12, 3rem) + env(safe-area-inset-top, 0px)
+    );
+  }
 }
 
 .setup-sources {
@@ -454,6 +464,21 @@ section[id] {
 .logo-stage-wordmark {
   letter-spacing: -0.04em;
   text-align: center;
+}
+
+img.logo-stage-wordmark {
+  display: block;
+  width: auto;
+  max-width: min(100%, 16rem);
+  height: auto;
+  margin-inline: auto;
+}
+
+.brand-image-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .logo-use-stack {
@@ -1222,7 +1247,19 @@ a[href="#astryx-app-shell-main"]:focus-visible:not(#\#):not(#\#):not(#\#):not(#\
   left: var(--space-3) !important;
   outline: 2px solid var(--focus-ring-color) !important;
   outline-offset: 2px !important;
-  z-index: 10000 !important;
+  z-index: var(--z-skip) !important;
+}
+
+/* Closed mobile chrome: push the hamburger to the trailing edge of the bar. */
+@media (max-width: 768px) {
+  [role="navigation"][aria-label="Mobile navigation"] {
+    width: 100%;
+  }
+
+  [role="navigation"][aria-label="Mobile navigation"]
+    > button[aria-label="Open navigation"]:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) {
+    margin-inline-start: auto !important;
+  }
 }
 
 .astryx-icon-button:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#),
@@ -1247,6 +1284,64 @@ button[aria-label="Close navigation"]:not(#\#):not(#\#):not(#\#):not(#\#):not(#\
 
 .create-empty-title {
   text-wrap: balance;
+}
+
+.copy-live-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  min-width: 5.75rem;
+  min-height: 1.25rem;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.2;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.color-tile {
+  position: relative;
+}
+
+.color-tile .copy-live-status {
+  position: absolute;
+  top: var(--space-2);
+  inset-inline-end: var(--space-2);
+  z-index: var(--z-chip);
+  pointer-events: none;
+  padding: 0.15rem 0.35rem;
+}
+
+.color-tile .copy-live-status:not(:empty) {
+  background: color-mix(
+    in srgb,
+    var(--color-background-surface) 88%,
+    transparent
+  );
+  color: var(--color-text-primary);
+}
+
+.setup-source-kicker {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.setup-source.is-recommended .clothesline-title {
+  font-size: var(--font-size-lg);
+}
+
+/* Astryx kit hover is ungated. Drop the stuck wash on touch. */
+@media (hover: none), (pointer: coarse) {
+  .astryx-side-nav-item:hover:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#),
+  .astryx-icon-button:hover:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) {
+    background-color: transparent !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

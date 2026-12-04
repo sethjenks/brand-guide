@@ -1,6 +1,6 @@
 {
   "project": "brand-guide",
-  "last_updated": "2026-09-02",
+  "last_updated": "2026-12-03",
   "plan": "docs/plan-dsaudit-fixes.md",
   "rules": {
     "single_active_feature": true,
@@ -76,6 +76,27 @@
         "2026-09-02: .github/workflows/compile-check.yml check job runs lint; compile, test, and smoke gates remain."
       ],
       "notes": "Recommended preset only. Runtime axe and manual checks remain A11Y-002; strict prefer-tag-over-role conflicts with intentional Astryx semantic-role patterns."
+    },
+    {
+      "id": "CRITIQUE-001",
+      "priority": 4,
+      "area": "ui",
+      "title": "Critique follow-up: chrome, Create, motion, images",
+      "user_visible_behavior": "Mobile menu sits on the trailing edge, hash chapter openers land on the inverted field, Create returns home, copy feedback is visible, and share cards use a generated image.",
+      "status": "passing",
+      "verification": [
+        "npx tsc --noEmit and npm run lint --prefix guide exit 0 with no no-img-element warnings.",
+        "Browser at desktop and 390px: trailing hamburger, flush #color opener, no starter chapter numerals, Create wordmark href is /, Back to the guide is present.",
+        "/opengraph-image and /icon return image/png."
+      ],
+      "evidence": [
+        "2026-12-03: tsc and eslint exited 0 with zero warnings.",
+        "2026-12-03: at 390px the Open navigation button’s right edge is 8px from the viewport; #color chapter field top matches the 48px mobile bar; starter nav has zero .nav-status-count nodes.",
+        "2026-12-03: Create wordmark href is /; subheading stays /create; empty state links Back to the guide and drops the clothesline rule.",
+        "2026-12-03: curl /opengraph-image and /icon returned 200 image/png.",
+        "2026-12-03: Close navigation stays in the DOM at 0 size while the drawer is closed (Astryx label). Coarse-pointer hover overlay is in globals.css; not confirmed on a physical phone."
+      ],
+      "notes": "User override ahead of TOKEN-001. Do not fork Astryx. Animation chapter is off in the current Sample Brand nav, so motion specimens were checked in source rather than on the live page."
     },
     {
       "id": "TOKEN-001",

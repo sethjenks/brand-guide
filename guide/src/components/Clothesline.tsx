@@ -21,6 +21,8 @@ type ClotheslineProps = {
   className?: string;
   style?: CSSProperties;
   as?: ElementType;
+  /** Strong top rule. Create’s empty state turns this off. */
+  showDivider?: boolean;
   tabIndex?: number;
   "aria-labelledby"?: string;
   "aria-label"?: string;
@@ -38,6 +40,7 @@ export function Clothesline({
   className,
   style,
   as = "div",
+  showDivider = true,
   tabIndex,
   "aria-labelledby": ariaLabelledBy,
   "aria-label": ariaLabel,
@@ -108,7 +111,7 @@ export function Clothesline({
       aria-labelledby={ariaLabelledBy}
       aria-label={ariaLabel}
     >
-      <Divider variant="strong" />
+      {showDivider ? <Divider variant="strong" /> : null}
       {layout}
     </VStack>
   );

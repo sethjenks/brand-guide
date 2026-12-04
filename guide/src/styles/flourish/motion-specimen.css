@@ -115,6 +115,34 @@
   outline-offset: 2px;
 }
 
+.motion-interaction-hit[aria-pressed="true"] {
+  box-shadow: inset 0 -2px 0 var(--color-text-primary);
+}
+
+.motion-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  width: 100%;
+  transition-property: grid-template-rows, opacity;
+  transition-duration: 250ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.motion-reveal.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.motion-reveal.is-instant {
+  transition: none;
+}
+
+.motion-reveal-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
 .motion-accordion-item,
 .motion-tab-panel {
   width: 100%;

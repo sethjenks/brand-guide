@@ -3,6 +3,7 @@ import { Grid } from "@astryxdesign/core/Grid";
 import { HStack } from "@astryxdesign/core/HStack";
 import { MediaTheme } from "@astryxdesign/core/theme";
 import type { CSSProperties, ReactNode } from "react";
+import { BrandImage } from "@/components/BrandImage";
 import { EmptyMedia } from "@/components/EmptyMedia";
 
 export type ImageGridItem = {
@@ -78,12 +79,11 @@ export function ImageGrid({
             >
               <AspectRatio ratio={ratio} fit="center">
                 {item.src ? (
-                  <img
+                  <BrandImage
                     src={item.src}
                     alt={item.alt ?? ""}
                     className="image-grid-media"
-                    loading="lazy"
-                    decoding="async"
+                    sizes="(max-width: 768px) 100vw, 33vw"
                   />
                 ) : (
                   <HStack
